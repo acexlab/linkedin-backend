@@ -1,0 +1,771 @@
+2026-06-06 02:10:56.290 +05:30 [INF] Executed DbCommand (64ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='linkedin' AND TABLE_NAME='__EFMigrationsHistory';
+2026-06-06 02:10:56.617 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='linkedin' AND TABLE_NAME='__EFMigrationsHistory';
+2026-06-06 02:10:56.749 +05:30 [INF] Executed DbCommand (41ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `MigrationId`, `ProductVersion`
+FROM `__EFMigrationsHistory`
+ORDER BY `MigrationId`;
+2026-06-06 02:10:56.848 +05:30 [INF] No migrations were applied. The database is already up to date.
+2026-06-06 23:40:07.891 +05:30 [INF] Executed DbCommand (380ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='linkedin' AND TABLE_NAME='__EFMigrationsHistory';
+2026-06-06 23:40:08.106 +05:30 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='linkedin' AND TABLE_NAME='__EFMigrationsHistory';
+2026-06-06 23:40:08.177 +05:30 [INF] Executed DbCommand (11ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `MigrationId`, `ProductVersion`
+FROM `__EFMigrationsHistory`
+ORDER BY `MigrationId`;
+2026-06-06 23:40:08.221 +05:30 [INF] Applying migration '20260606161505_AddBillingTransactions'.
+2026-06-06 23:40:09.088 +05:30 [INF] Executed DbCommand (363ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE `BillingTransactions` (
+    `Id` char(36) COLLATE ascii_general_ci NOT NULL,
+    `UserId` varchar(255) CHARACTER SET utf8mb4 NOT NULL,
+    `RazorpayOrderId` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `RazorpayPaymentId` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `Amount` decimal(65,30) NOT NULL,
+    `Currency` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `Status` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `Description` longtext CHARACTER SET utf8mb4 NOT NULL,
+    `CreatedAt` datetime(6) NOT NULL,
+    `UpdatedAt` datetime(6) NULL,
+    CONSTRAINT `PK_BillingTransactions` PRIMARY KEY (`Id`),
+    CONSTRAINT `FK_BillingTransactions_Users_UserId` FOREIGN KEY (`UserId`) REFERENCES `Users` (`Id`) ON DELETE CASCADE
+) CHARACTER SET=utf8mb4;
+2026-06-06 23:40:09.191 +05:30 [INF] Executed DbCommand (102ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX `IX_BillingTransactions_UserId` ON `BillingTransactions` (`UserId`);
+2026-06-06 23:40:09.205 +05:30 [INF] Executed DbCommand (14ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `__EFMigrationsHistory` (`MigrationId`, `ProductVersion`)
+VALUES ('20260606161505_AddBillingTransactions', '8.0.2');
+2026-06-06 23:40:10.627 +05:30 [INF] Executed DbCommand (71ms) [Parameters=[@__roleName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `Roles` AS `r`
+    WHERE `r`.`Name` = @__roleName_0)
+2026-06-06 23:40:10.640 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__roleName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `Roles` AS `r`
+    WHERE `r`.`Name` = @__roleName_0)
+2026-06-06 23:40:10.646 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__roleName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `Roles` AS `r`
+    WHERE `r`.`Name` = @__roleName_0)
+2026-06-06 23:40:10.650 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__roleName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `Roles` AS `r`
+    WHERE `r`.`Name` = @__roleName_0)
+2026-06-06 23:40:10.654 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__roleName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `Roles` AS `r`
+    WHERE `r`.`Name` = @__roleName_0)
+2026-06-06 23:40:10.658 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__roleName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `Roles` AS `r`
+    WHERE `r`.`Name` = @__roleName_0)
+2026-06-06 23:40:10.851 +05:30 [INF] Executed DbCommand (12ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`AccessFailedCount`, `u`.`ConcurrencyStamp`, `u`.`CreatedAt`, `u`.`Email`, `u`.`EmailConfirmed`, `u`.`IsActive`, `u`.`IsSuspended`, `u`.`LockoutEnabled`, `u`.`LockoutEnd`, `u`.`NormalizedEmail`, `u`.`NormalizedUserName`, `u`.`PasswordHash`, `u`.`PhoneNumber`, `u`.`PhoneNumberConfirmed`, `u`.`SecurityStamp`, `u`.`TwoFactorEnabled`, `u`.`TwoFactorSecret`, `u`.`UpdatedAt`, `u`.`UserName`
+FROM `Users` AS `u`
+WHERE `u`.`Email` = 'admin@prolink.com'
+LIMIT 1
+2026-06-06 23:40:11.081 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `Hashtags` AS `h`)
+2026-06-06 23:40:11.128 +05:30 [INF] User profile is available. Using 'C:\Users\jonadh.ef\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-06-06 23:40:11.441 +05:30 [INF] Now listening on: http://localhost:5000
+2026-06-06 23:40:11.444 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-06-06 23:40:11.445 +05:30 [INF] Hosting environment: Development
+2026-06-06 23:40:11.445 +05:30 [INF] Content root path: C:\Users\jonadh.ef\OneDrive - NeST Group\Documents\codes\Linkedin\backend
+2026-06-06 23:46:07.105 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/auth/login - application/json 2
+2026-06-06 23:46:07.574 +05:30 [WRN] Failed to determine the https port for redirect.
+2026-06-06 23:46:13.752 +05:30 [INF] Executing endpoint 'ProLink.API.Controllers.AuthController.Login (backend)'
+2026-06-06 23:46:13.910 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[ProLink.Application.DTOs.Common.ApiResponse`1[ProLink.Application.DTOs.Auth.LoginResponse]]] Login(ProLink.Application.DTOs.Auth.LoginRequest, System.Threading.CancellationToken) on controller ProLink.API.Controllers.AuthController (backend).
+2026-06-06 23:46:14.136 +05:30 [INF] Executing BadRequestObjectResult, writing value of type 'Microsoft.AspNetCore.Mvc.ValidationProblemDetails'.
+2026-06-06 23:46:14.279 +05:30 [INF] Executed action ProLink.API.Controllers.AuthController.Login (backend) in 359.755ms
+2026-06-06 23:46:14.285 +05:30 [INF] Executed endpoint 'ProLink.API.Controllers.AuthController.Login (backend)'
+2026-06-06 23:46:14.291 +05:30 [INF] HTTP POST /api/auth/login responded 400 in 6731.7412 ms
+2026-06-06 23:46:14.319 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/auth/login - 400 null application/problem+json; charset=utf-8 7234.6723ms
+2026-06-06 23:46:24.246 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/auth/login - application/json 54
+2026-06-06 23:46:24.265 +05:30 [INF] Executing endpoint 'ProLink.API.Controllers.AuthController.Login (backend)'
+2026-06-06 23:46:24.266 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[ProLink.Application.DTOs.Common.ApiResponse`1[ProLink.Application.DTOs.Auth.LoginResponse]]] Login(ProLink.Application.DTOs.Auth.LoginRequest, System.Threading.CancellationToken) on controller ProLink.API.Controllers.AuthController (backend).
+2026-06-06 23:46:24.307 +05:30 [INF] Executing BadRequestObjectResult, writing value of type 'Microsoft.AspNetCore.Mvc.ValidationProblemDetails'.
+2026-06-06 23:46:24.311 +05:30 [INF] Executed action ProLink.API.Controllers.AuthController.Login (backend) in 42.8713ms
+2026-06-06 23:46:24.314 +05:30 [INF] Executed endpoint 'ProLink.API.Controllers.AuthController.Login (backend)'
+2026-06-06 23:46:24.317 +05:30 [INF] HTTP POST /api/auth/login responded 400 in 56.0536 ms
+2026-06-06 23:46:24.322 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/auth/login - 400 null application/problem+json; charset=utf-8 76.0691ms
+2026-06-06 23:47:06.266 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5000/index.html - null null
+2026-06-06 23:47:06.633 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5000/index.html - 200 null text/html;charset=utf-8 373.2345ms
+2026-06-06 23:47:07.214 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/auth/register - application/json 178
+2026-06-06 23:47:07.243 +05:30 [INF] Executing endpoint 'ProLink.API.Controllers.AuthController.Register (backend)'
+2026-06-06 23:47:07.338 +05:30 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[ProLink.Application.DTOs.Common.ApiResponse`1[ProLink.Application.DTOs.Auth.LoginResponse]]] Register(ProLink.Application.DTOs.Auth.RegisterRequest, System.Threading.CancellationToken) on controller ProLink.API.Controllers.AuthController (backend).
+2026-06-06 23:47:08.326 +05:30 [INF] Executed DbCommand (138ms) [Parameters=[@__request_Email_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`AccessFailedCount`, `u`.`ConcurrencyStamp`, `u`.`CreatedAt`, `u`.`Email`, `u`.`EmailConfirmed`, `u`.`IsActive`, `u`.`IsSuspended`, `u`.`LockoutEnabled`, `u`.`LockoutEnd`, `u`.`NormalizedEmail`, `u`.`NormalizedUserName`, `u`.`PasswordHash`, `u`.`PhoneNumber`, `u`.`PhoneNumberConfirmed`, `u`.`SecurityStamp`, `u`.`TwoFactorEnabled`, `u`.`TwoFactorSecret`, `u`.`UpdatedAt`, `u`.`UserName`
+FROM `Users` AS `u`
+WHERE `u`.`Email` = @__request_Email_0
+2026-06-06 23:47:08.393 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[@__request_UserName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`AccessFailedCount`, `u`.`ConcurrencyStamp`, `u`.`CreatedAt`, `u`.`Email`, `u`.`EmailConfirmed`, `u`.`IsActive`, `u`.`IsSuspended`, `u`.`LockoutEnabled`, `u`.`LockoutEnd`, `u`.`NormalizedEmail`, `u`.`NormalizedUserName`, `u`.`PasswordHash`, `u`.`PhoneNumber`, `u`.`PhoneNumberConfirmed`, `u`.`SecurityStamp`, `u`.`TwoFactorEnabled`, `u`.`TwoFactorSecret`, `u`.`UpdatedAt`, `u`.`UserName`
+FROM `Users` AS `u`
+WHERE `u`.`UserName` = @__request_UserName_0
+2026-06-06 23:47:10.624 +05:30 [INF] Executed DbCommand (71ms) [Parameters=[@p0='?' (Size = 255), @p1='?' (DbType = Int32), @p2='?' (Size = 4000), @p3='?' (DbType = DateTime), @p4='?' (Size = 256), @p5='?' (DbType = Boolean), @p6='?' (DbType = Boolean), @p7='?' (DbType = Boolean), @p8='?' (DbType = Boolean), @p9='?' (DbType = DateTimeOffset), @p10='?' (Size = 256), @p11='?' (Size = 256), @p12='?' (Size = 4000), @p13='?' (Size = 4000), @p14='?' (DbType = Boolean), @p15='?' (Size = 4000), @p16='?' (DbType = Boolean), @p17='?' (Size = 512), @p18='?' (DbType = DateTime), @p19='?' (Size = 256), @p20='?' (DbType = Guid), @p21='?' (Size = 4000), @p22='?' (Size = 4000), @p23='?' (DbType = DateTime), @p24='?' (Size = 100), @p25='?' (Size = 220), @p26='?' (DbType = Boolean), @p27='?' (Size = 100), @p28='?' (Size = 200), @p29='?' (DbType = Boolean), @p30='?' (Size = 4000), @p31='?' (Size = 500), @p32='?' (DbType = DateTime), @p33='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `Users` (`Id`, `AccessFailedCount`, `ConcurrencyStamp`, `CreatedAt`, `Email`, `EmailConfirmed`, `IsActive`, `IsSuspended`, `LockoutEnabled`, `LockoutEnd`, `NormalizedEmail`, `NormalizedUserName`, `PasswordHash`, `PhoneNumber`, `PhoneNumberConfirmed`, `SecurityStamp`, `TwoFactorEnabled`, `TwoFactorSecret`, `UpdatedAt`, `UserName`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19);
+INSERT INTO `UserProfiles` (`Id`, `Bio`, `CoverPhotoUrl`, `CreatedAt`, `FirstName`, `Headline`, `IsHiring`, `LastName`, `Location`, `OpenToWork`, `ProfilePhotoUrl`, `ProfileUrl`, `UpdatedAt`, `UserId`)
+VALUES (@p20, @p21, @p22, @p23, @p24, @p25, @p26, @p27, @p28, @p29, @p30, @p31, @p32, @p33);
+2026-06-06 23:47:11.779 +05:30 [INF] Sending SMTP email to testuser_9031@prolink.com with subject Verify your ProLink email...
+2026-06-06 23:47:12.351 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/auth/login - application/json 81
+2026-06-06 23:47:12.352 +05:30 [INF] Executing endpoint 'ProLink.API.Controllers.AuthController.Login (backend)'
+2026-06-06 23:47:12.353 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[ProLink.Application.DTOs.Common.ApiResponse`1[ProLink.Application.DTOs.Auth.LoginResponse]]] Login(ProLink.Application.DTOs.Auth.LoginRequest, System.Threading.CancellationToken) on controller ProLink.API.Controllers.AuthController (backend).
+2026-06-06 23:47:12.580 +05:30 [INF] Executed DbCommand (11ms) [Parameters=[@__email_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`AccessFailedCount`, `u`.`ConcurrencyStamp`, `u`.`CreatedAt`, `u`.`Email`, `u`.`EmailConfirmed`, `u`.`IsActive`, `u`.`IsSuspended`, `u`.`LockoutEnabled`, `u`.`LockoutEnd`, `u`.`NormalizedEmail`, `u`.`NormalizedUserName`, `u`.`PasswordHash`, `u`.`PhoneNumber`, `u`.`PhoneNumberConfirmed`, `u`.`SecurityStamp`, `u`.`TwoFactorEnabled`, `u`.`TwoFactorSecret`, `u`.`UpdatedAt`, `u`.`UserName`
+FROM `Users` AS `u`
+WHERE `u`.`Email` = @__email_0
+2026-06-06 23:47:13.422 +05:30 [INF] Executed DbCommand (26ms) [Parameters=[@p19='?' (Size = 255), @p0='?' (DbType = Int32), @p1='?' (Size = 4000), @p20='?' (Size = 4000), @p2='?' (DbType = DateTime), @p3='?' (Size = 256), @p4='?' (DbType = Boolean), @p5='?' (DbType = Boolean), @p6='?' (DbType = Boolean), @p7='?' (DbType = Boolean), @p8='?' (DbType = DateTimeOffset), @p9='?' (Size = 256), @p10='?' (Size = 256), @p11='?' (Size = 4000), @p12='?' (Size = 4000), @p13='?' (DbType = Boolean), @p14='?' (Size = 4000), @p15='?' (DbType = Boolean), @p16='?' (Size = 512), @p17='?' (DbType = DateTime), @p18='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+UPDATE `Users` SET `AccessFailedCount` = @p0, `ConcurrencyStamp` = @p1, `CreatedAt` = @p2, `Email` = @p3, `EmailConfirmed` = @p4, `IsActive` = @p5, `IsSuspended` = @p6, `LockoutEnabled` = @p7, `LockoutEnd` = @p8, `NormalizedEmail` = @p9, `NormalizedUserName` = @p10, `PasswordHash` = @p11, `PhoneNumber` = @p12, `PhoneNumberConfirmed` = @p13, `SecurityStamp` = @p14, `TwoFactorEnabled` = @p15, `TwoFactorSecret` = @p16, `UpdatedAt` = @p17, `UserName` = @p18
+WHERE `Id` = @p19 AND `ConcurrencyStamp` = @p20;
+SELECT ROW_COUNT();
+2026-06-06 23:47:13.464 +05:30 [INF] Executed DbCommand (8ms) [Parameters=[@__userId_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`RoleId`
+FROM `UserRoles` AS `u`
+WHERE `u`.`UserId` = @__userId_0
+2026-06-06 23:47:13.582 +05:30 [INF] Executed DbCommand (14ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime), @p2='?' (Size = 4000), @p3='?' (DbType = DateTime), @p4='?' (DbType = DateTime), @p5='?' (Size = 512), @p6='?' (DbType = DateTime), @p7='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+INSERT INTO `RefreshTokens` (`Id`, `CreatedAt`, `CreatedByIp`, `ExpiresAt`, `RevokedAt`, `Token`, `UpdatedAt`, `UserId`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+2026-06-06 23:47:13.592 +05:30 [INF] Executing OkObjectResult, writing value of type 'ProLink.Application.DTOs.Common.ApiResponse`1[[ProLink.Application.DTOs.Auth.LoginResponse, backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-06-06 23:47:13.618 +05:30 [INF] Executed action ProLink.API.Controllers.AuthController.Login (backend) in 1264.4669ms
+2026-06-06 23:47:13.618 +05:30 [INF] Executed endpoint 'ProLink.API.Controllers.AuthController.Login (backend)'
+2026-06-06 23:47:13.620 +05:30 [INF] HTTP POST /api/auth/login responded 200 in 1268.2350 ms
+2026-06-06 23:47:13.623 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/auth/login - 200 null application/json; charset=utf-8 1272.6586ms
+2026-06-06 23:47:13.814 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/auth/login - application/json 71
+2026-06-06 23:47:13.814 +05:30 [INF] Executing endpoint 'ProLink.API.Controllers.AuthController.Login (backend)'
+2026-06-06 23:47:13.815 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[ProLink.Application.DTOs.Common.ApiResponse`1[ProLink.Application.DTOs.Auth.LoginResponse]]] Login(ProLink.Application.DTOs.Auth.LoginRequest, System.Threading.CancellationToken) on controller ProLink.API.Controllers.AuthController (backend).
+2026-06-06 23:47:13.825 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__email_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`AccessFailedCount`, `u`.`ConcurrencyStamp`, `u`.`CreatedAt`, `u`.`Email`, `u`.`EmailConfirmed`, `u`.`IsActive`, `u`.`IsSuspended`, `u`.`LockoutEnabled`, `u`.`LockoutEnd`, `u`.`NormalizedEmail`, `u`.`NormalizedUserName`, `u`.`PasswordHash`, `u`.`PhoneNumber`, `u`.`PhoneNumberConfirmed`, `u`.`SecurityStamp`, `u`.`TwoFactorEnabled`, `u`.`TwoFactorSecret`, `u`.`UpdatedAt`, `u`.`UserName`
+FROM `Users` AS `u`
+WHERE `u`.`Email` = @__email_0
+2026-06-06 23:47:14.238 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[@p19='?' (Size = 255), @p0='?' (DbType = Int32), @p1='?' (Size = 4000), @p20='?' (Size = 4000), @p2='?' (DbType = DateTime), @p3='?' (Size = 256), @p4='?' (DbType = Boolean), @p5='?' (DbType = Boolean), @p6='?' (DbType = Boolean), @p7='?' (DbType = Boolean), @p8='?' (DbType = DateTimeOffset), @p9='?' (Size = 256), @p10='?' (Size = 256), @p11='?' (Size = 4000), @p12='?' (Size = 4000), @p13='?' (DbType = Boolean), @p14='?' (Size = 4000), @p15='?' (DbType = Boolean), @p16='?' (Size = 512), @p17='?' (DbType = DateTime), @p18='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+UPDATE `Users` SET `AccessFailedCount` = @p0, `ConcurrencyStamp` = @p1, `CreatedAt` = @p2, `Email` = @p3, `EmailConfirmed` = @p4, `IsActive` = @p5, `IsSuspended` = @p6, `LockoutEnabled` = @p7, `LockoutEnd` = @p8, `NormalizedEmail` = @p9, `NormalizedUserName` = @p10, `PasswordHash` = @p11, `PhoneNumber` = @p12, `PhoneNumberConfirmed` = @p13, `SecurityStamp` = @p14, `TwoFactorEnabled` = @p15, `TwoFactorSecret` = @p16, `UpdatedAt` = @p17, `UserName` = @p18
+WHERE `Id` = @p19 AND `ConcurrencyStamp` = @p20;
+SELECT ROW_COUNT();
+2026-06-06 23:47:14.249 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[@__userId_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`RoleId`
+FROM `UserRoles` AS `u`
+WHERE `u`.`UserId` = @__userId_0
+2026-06-06 23:47:14.416 +05:30 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `r`.`Id`, `r`.`ConcurrencyStamp`, `r`.`Name`, `r`.`NormalizedName`
+FROM `Roles` AS `r`
+WHERE `r`.`Id` = 'f4a94ec6-6f74-425d-9978-fca77c2e80d7'
+2026-06-06 23:47:14.431 +05:30 [INF] Executed DbCommand (5ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime), @p2='?' (Size = 4000), @p3='?' (DbType = DateTime), @p4='?' (DbType = DateTime), @p5='?' (Size = 512), @p6='?' (DbType = DateTime), @p7='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+INSERT INTO `RefreshTokens` (`Id`, `CreatedAt`, `CreatedByIp`, `ExpiresAt`, `RevokedAt`, `Token`, `UpdatedAt`, `UserId`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+2026-06-06 23:47:14.433 +05:30 [INF] Executing OkObjectResult, writing value of type 'ProLink.Application.DTOs.Common.ApiResponse`1[[ProLink.Application.DTOs.Auth.LoginResponse, backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-06-06 23:47:14.434 +05:30 [INF] Executed action ProLink.API.Controllers.AuthController.Login (backend) in 619.4976ms
+2026-06-06 23:47:14.435 +05:30 [INF] Executed endpoint 'ProLink.API.Controllers.AuthController.Login (backend)'
+2026-06-06 23:47:14.436 +05:30 [INF] HTTP POST /api/auth/login responded 200 in 621.3644 ms
+2026-06-06 23:47:14.436 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/auth/login - 200 null application/json; charset=utf-8 622.3056ms
+2026-06-06 23:47:14.480 +05:30 [INF] Request starting HTTP/1.1 PUT http://localhost:5000/api/profile - application/json 210
+2026-06-06 23:47:14.652 +05:30 [INF] Executing endpoint 'ProLink.API.Controllers.ProfileController.UpdateProfile (backend)'
+2026-06-06 23:47:14.667 +05:30 [INF] Route matched with {action = "UpdateProfile", controller = "Profile"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[ProLink.Application.DTOs.Common.ApiResponse`1[ProLink.Application.DTOs.User.UserProfileDto]]] UpdateProfile(ProLink.Application.DTOs.User.UpdateProfileRequest, System.Threading.CancellationToken) on controller ProLink.API.Controllers.ProfileController (backend).
+2026-06-06 23:47:15.064 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`Bio`, `u`.`CoverPhotoUrl`, `u`.`CreatedAt`, `u`.`FirstName`, `u`.`Headline`, `u`.`IsHiring`, `u`.`LastName`, `u`.`Location`, `u`.`OpenToWork`, `u`.`ProfilePhotoUrl`, `u`.`ProfileUrl`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserProfiles` AS `u`
+WHERE `u`.`UserId` = @__userId_0
+2026-06-06 23:47:15.097 +05:30 [INF] Executed DbCommand (22ms) [Parameters=[@p13='?' (DbType = Guid), @p0='?' (Size = 4000), @p1='?' (Size = 4000), @p2='?' (DbType = DateTime), @p3='?' (Size = 100), @p4='?' (Size = 220), @p5='?' (DbType = Boolean), @p6='?' (Size = 100), @p7='?' (Size = 200), @p8='?' (DbType = Boolean), @p9='?' (Size = 4000), @p10='?' (Size = 500), @p11='?' (DbType = DateTime), @p12='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+UPDATE `UserProfiles` SET `Bio` = @p0, `CoverPhotoUrl` = @p1, `CreatedAt` = @p2, `FirstName` = @p3, `Headline` = @p4, `IsHiring` = @p5, `LastName` = @p6, `Location` = @p7, `OpenToWork` = @p8, `ProfilePhotoUrl` = @p9, `ProfileUrl` = @p10, `UpdatedAt` = @p11, `UserId` = @p12
+WHERE `Id` = @p13;
+SELECT ROW_COUNT();
+2026-06-06 23:47:15.115 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[@__userId_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`Bio`, `u`.`CoverPhotoUrl`, `u`.`CreatedAt`, `u`.`FirstName`, `u`.`Headline`, `u`.`IsHiring`, `u`.`LastName`, `u`.`Location`, `u`.`OpenToWork`, `u`.`ProfilePhotoUrl`, `u`.`ProfileUrl`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserProfiles` AS `u`
+WHERE `u`.`UserId` = @__userId_0
+2026-06-06 23:47:15.177 +05:30 [INF] Executed DbCommand (9ms) [Parameters=[@__userId_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`Company`, `u`.`CreatedAt`, `u`.`Description`, `u`.`EndDate`, `u`.`IsCurrent`, `u`.`StartDate`, `u`.`Title`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserExperiences` AS `u`
+WHERE `u`.`UserId` = @__userId_0
+2026-06-06 23:47:15.245 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[@__userId_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`CreatedAt`, `u`.`Degree`, `u`.`EndYear`, `u`.`FieldOfStudy`, `u`.`School`, `u`.`StartYear`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserEducations` AS `u`
+WHERE `u`.`UserId` = @__userId_0
+2026-06-06 23:47:15.282 +05:30 [INF] Executed DbCommand (8ms) [Parameters=[@__userId_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`CreatedAt`, `u`.`OrderIndex`, `u`.`SkillName`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserSkills` AS `u`
+WHERE `u`.`UserId` = @__userId_0
+2026-06-06 23:47:15.312 +05:30 [INF] Executed DbCommand (5ms) [Parameters=[@__userId_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`CreatedAt`, `u`.`CredentialUrl`, `u`.`ExpiryDate`, `u`.`IssueDate`, `u`.`Issuer`, `u`.`Name`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserCertifications` AS `u`
+WHERE `u`.`UserId` = @__userId_0
+2026-06-06 23:47:15.340 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[@__userId_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`CreatedAt`, `u`.`Description`, `u`.`EndDate`, `u`.`ProjectUrl`, `u`.`StartDate`, `u`.`Title`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserProjects` AS `u`
+WHERE `u`.`UserId` = @__userId_0
+2026-06-06 23:47:15.379 +05:30 [INF] Executed DbCommand (9ms) [Parameters=[@__userId_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`CreatedAt`, `u`.`Language`, `u`.`Proficiency`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserLanguages` AS `u`
+WHERE `u`.`UserId` = @__userId_0
+2026-06-06 23:47:15.388 +05:30 [INF] Executing OkObjectResult, writing value of type 'ProLink.Application.DTOs.Common.ApiResponse`1[[ProLink.Application.DTOs.User.UserProfileDto, backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-06-06 23:47:15.479 +05:30 [INF] Executed action ProLink.API.Controllers.ProfileController.UpdateProfile (backend) in 812.1703ms
+2026-06-06 23:47:15.479 +05:30 [INF] Executed endpoint 'ProLink.API.Controllers.ProfileController.UpdateProfile (backend)'
+2026-06-06 23:47:15.480 +05:30 [INF] HTTP PUT /api/profile responded 200 in 999.4730 ms
+2026-06-06 23:47:15.481 +05:30 [INF] Request finished HTTP/1.1 PUT http://localhost:5000/api/profile - 200 null application/json; charset=utf-8 1000.7834ms
+2026-06-06 23:47:15.510 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/profile/me - application/json null
+2026-06-06 23:47:15.538 +05:30 [INF] Executing endpoint 'ProLink.API.Controllers.ProfileController.GetMyProfile (backend)'
+2026-06-06 23:47:15.547 +05:30 [INF] Route matched with {action = "GetMyProfile", controller = "Profile"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[ProLink.Application.DTOs.Common.ApiResponse`1[ProLink.Application.DTOs.User.UserProfileDto]]] GetMyProfile(System.Threading.CancellationToken) on controller ProLink.API.Controllers.ProfileController (backend).
+2026-06-06 23:47:15.554 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`Bio`, `u`.`CoverPhotoUrl`, `u`.`CreatedAt`, `u`.`FirstName`, `u`.`Headline`, `u`.`IsHiring`, `u`.`LastName`, `u`.`Location`, `u`.`OpenToWork`, `u`.`ProfilePhotoUrl`, `u`.`ProfileUrl`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserProfiles` AS `u`
+WHERE `u`.`UserId` = @__userId_0
+2026-06-06 23:47:15.565 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`Company`, `u`.`CreatedAt`, `u`.`Description`, `u`.`EndDate`, `u`.`IsCurrent`, `u`.`StartDate`, `u`.`Title`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserExperiences` AS `u`
+WHERE `u`.`UserId` = @__userId_0
+2026-06-06 23:47:15.572 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`CreatedAt`, `u`.`Degree`, `u`.`EndYear`, `u`.`FieldOfStudy`, `u`.`School`, `u`.`StartYear`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserEducations` AS `u`
+WHERE `u`.`UserId` = @__userId_0
+2026-06-06 23:47:15.576 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`CreatedAt`, `u`.`OrderIndex`, `u`.`SkillName`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserSkills` AS `u`
+WHERE `u`.`UserId` = @__userId_0
+2026-06-06 23:47:15.671 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`CreatedAt`, `u`.`CredentialUrl`, `u`.`ExpiryDate`, `u`.`IssueDate`, `u`.`Issuer`, `u`.`Name`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserCertifications` AS `u`
+WHERE `u`.`UserId` = @__userId_0
+2026-06-06 23:47:15.683 +05:30 [INF] Executed DbCommand (7ms) [Parameters=[@__userId_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`CreatedAt`, `u`.`Description`, `u`.`EndDate`, `u`.`ProjectUrl`, `u`.`StartDate`, `u`.`Title`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserProjects` AS `u`
+WHERE `u`.`UserId` = @__userId_0
+2026-06-06 23:47:15.700 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`CreatedAt`, `u`.`Language`, `u`.`Proficiency`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserLanguages` AS `u`
+WHERE `u`.`UserId` = @__userId_0
+2026-06-06 23:47:15.701 +05:30 [INF] Executing OkObjectResult, writing value of type 'ProLink.Application.DTOs.Common.ApiResponse`1[[ProLink.Application.DTOs.User.UserProfileDto, backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-06-06 23:47:15.703 +05:30 [INF] Executed action ProLink.API.Controllers.ProfileController.GetMyProfile (backend) in 155.6125ms
+2026-06-06 23:47:15.703 +05:30 [INF] Executed endpoint 'ProLink.API.Controllers.ProfileController.GetMyProfile (backend)'
+2026-06-06 23:47:15.703 +05:30 [INF] HTTP GET /api/profile/me responded 200 in 170.3362 ms
+2026-06-06 23:47:15.704 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/profile/me - 200 null application/json; charset=utf-8 193.8475ms
+2026-06-06 23:47:15.768 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/posts - application/json 121
+2026-06-06 23:47:15.774 +05:30 [INF] Executing endpoint 'ProLink.API.Controllers.PostsController.CreatePost (backend)'
+2026-06-06 23:47:15.782 +05:30 [INF] Route matched with {action = "CreatePost", controller = "Posts"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[ProLink.Application.DTOs.Common.ApiResponse`1[ProLink.Application.DTOs.Feed.PostDto]]] CreatePost(ProLink.Application.DTOs.Feed.CreatePostRequest, System.Threading.CancellationToken) on controller ProLink.API.Controllers.PostsController (backend).
+2026-06-06 23:47:16.103 +05:30 [INF] Executed DbCommand (10ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (Size = 255), @p2='?' (DbType = Guid), @p3='?' (Size = 4000), @p4='?' (DbType = DateTime), @p5='?' (DbType = Boolean), @p6='?' (DbType = Guid), @p7='?' (Size = 50), @p8='?' (Size = 50), @p9='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+INSERT INTO `Posts` (`Id`, `AuthorId`, `CompanyId`, `Content`, `CreatedAt`, `IsEdited`, `OriginalPostId`, `PostType`, `Privacy`, `UpdatedAt`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9);
+2026-06-06 23:47:19.054 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[@__post_AuthorId_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`Bio`, `u`.`CoverPhotoUrl`, `u`.`CreatedAt`, `u`.`FirstName`, `u`.`Headline`, `u`.`IsHiring`, `u`.`LastName`, `u`.`Location`, `u`.`OpenToWork`, `u`.`ProfilePhotoUrl`, `u`.`ProfileUrl`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserProfiles` AS `u`
+WHERE `u`.`UserId` = @__post_AuthorId_0
+2026-06-06 23:47:19.300 +05:30 [INF] Executed DbCommand (15ms) [Parameters=[@__post_Id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `PostReactions` AS `p`
+WHERE `p`.`PostId` = @__post_Id_0
+2026-06-06 23:47:19.318 +05:30 [INF] Executed DbCommand (6ms) [Parameters=[@__post_Id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `Comments` AS `c`
+WHERE `c`.`PostId` = @__post_Id_0
+2026-06-06 23:47:19.336 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[@__post_Id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`CreatedAt`, `p`.`MediaType`, `p`.`OrderIndex`, `p`.`PostId`, `p`.`ThumbnailUrl`, `p`.`UpdatedAt`, `p`.`Url`
+FROM `PostMedia` AS `p`
+WHERE `p`.`PostId` = @__post_Id_0
+2026-06-06 23:47:19.350 +05:30 [INF] Executing CreatedAtActionResult, writing value of type 'ProLink.Application.DTOs.Common.ApiResponse`1[[ProLink.Application.DTOs.Feed.PostDto, backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-06-06 23:47:19.462 +05:30 [INF] Executed action ProLink.API.Controllers.PostsController.CreatePost (backend) in 3679.6134ms
+2026-06-06 23:47:19.463 +05:30 [INF] Executed endpoint 'ProLink.API.Controllers.PostsController.CreatePost (backend)'
+2026-06-06 23:47:19.463 +05:30 [INF] HTTP POST /api/posts responded 201 in 3695.1152 ms
+2026-06-06 23:47:19.464 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/posts - 201 null application/json; charset=utf-8 3695.9585ms
+2026-06-06 23:47:19.781 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/posts/889e9574-e0d9-4639-a362-835f4ffab789/react - application/json 28
+2026-06-06 23:47:19.783 +05:30 [INF] Executing endpoint 'ProLink.API.Controllers.PostsController.AddReaction (backend)'
+2026-06-06 23:47:19.798 +05:30 [INF] Route matched with {action = "AddReaction", controller = "Posts"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[ProLink.Application.DTOs.Common.ApiResponse`1[ProLink.Application.DTOs.Feed.ReactionDto]]] AddReaction(System.Guid, ProLink.Application.DTOs.Feed.AddReactionRequest, System.Threading.CancellationToken) on controller ProLink.API.Controllers.PostsController (backend).
+2026-06-06 23:47:19.874 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@__postId_0='?' (DbType = Guid), @__userId_1='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`CreatedAt`, `p`.`PostId`, `p`.`ReactionType`, `p`.`UpdatedAt`, `p`.`UserId`
+FROM `PostReactions` AS `p`
+WHERE (`p`.`PostId` = @__postId_0) AND (`p`.`UserId` = @__userId_1)
+2026-06-06 23:47:19.950 +05:30 [INF] Executed DbCommand (5ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime), @p2='?' (DbType = Guid), @p3='?' (Size = 50), @p4='?' (DbType = DateTime), @p5='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+INSERT INTO `PostReactions` (`Id`, `CreatedAt`, `PostId`, `ReactionType`, `UpdatedAt`, `UserId`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+2026-06-06 23:47:19.958 +05:30 [INF] Executing OkObjectResult, writing value of type 'ProLink.Application.DTOs.Common.ApiResponse`1[[ProLink.Application.DTOs.Feed.ReactionDto, backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-06-06 23:47:19.971 +05:30 [INF] Executed action ProLink.API.Controllers.PostsController.AddReaction (backend) in 171.8743ms
+2026-06-06 23:47:19.971 +05:30 [INF] Executed endpoint 'ProLink.API.Controllers.PostsController.AddReaction (backend)'
+2026-06-06 23:47:19.971 +05:30 [INF] HTTP POST /api/posts/889e9574-e0d9-4639-a362-835f4ffab789/react responded 200 in 189.8620 ms
+2026-06-06 23:47:19.972 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/posts/889e9574-e0d9-4639-a362-835f4ffab789/react - 200 null application/json; charset=utf-8 191.5444ms
+2026-06-06 23:47:20.047 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/posts/889e9574-e0d9-4639-a362-835f4ffab789/comment - application/json 55
+2026-06-06 23:47:20.052 +05:30 [INF] Executing endpoint 'ProLink.API.Controllers.PostsController.AddComment (backend)'
+2026-06-06 23:47:20.062 +05:30 [INF] Route matched with {action = "AddComment", controller = "Posts"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[ProLink.Application.DTOs.Common.ApiResponse`1[ProLink.Application.DTOs.Feed.CommentDto]]] AddComment(System.Guid, ProLink.Application.DTOs.Feed.CreateCommentRequest, System.Threading.CancellationToken) on controller ProLink.API.Controllers.PostsController (backend).
+2026-06-06 23:47:20.140 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[@__get_Item_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`AuthorId`, `p`.`CompanyId`, `p`.`Content`, `p`.`CreatedAt`, `p`.`IsEdited`, `p`.`OriginalPostId`, `p`.`PostType`, `p`.`Privacy`, `p`.`UpdatedAt`
+FROM `Posts` AS `p`
+WHERE `p`.`Id` = @__get_Item_0
+LIMIT 1
+2026-06-06 23:47:20.242 +05:30 [INF] Executed DbCommand (8ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (Size = 255), @p2='?' (Size = 2000), @p3='?' (DbType = DateTime), @p4='?' (DbType = Boolean), @p5='?' (DbType = Guid), @p6='?' (DbType = Guid), @p7='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+INSERT INTO `Comments` (`Id`, `AuthorId`, `Content`, `CreatedAt`, `IsEdited`, `ParentCommentId`, `PostId`, `UpdatedAt`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+2026-06-06 23:47:20.264 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[@__comment_AuthorId_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`Bio`, `u`.`CoverPhotoUrl`, `u`.`CreatedAt`, `u`.`FirstName`, `u`.`Headline`, `u`.`IsHiring`, `u`.`LastName`, `u`.`Location`, `u`.`OpenToWork`, `u`.`ProfilePhotoUrl`, `u`.`ProfileUrl`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserProfiles` AS `u`
+WHERE `u`.`UserId` = @__comment_AuthorId_0
+2026-06-06 23:47:20.284 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__comment_Id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `Comments` AS `c`
+WHERE `c`.`ParentCommentId` = @__comment_Id_0
+2026-06-06 23:47:20.287 +05:30 [INF] Executing OkObjectResult, writing value of type 'ProLink.Application.DTOs.Common.ApiResponse`1[[ProLink.Application.DTOs.Feed.CommentDto, backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-06-06 23:47:20.296 +05:30 [INF] Executed action ProLink.API.Controllers.PostsController.AddComment (backend) in 233.5071ms
+2026-06-06 23:47:20.296 +05:30 [INF] Executed endpoint 'ProLink.API.Controllers.PostsController.AddComment (backend)'
+2026-06-06 23:47:20.296 +05:30 [INF] HTTP POST /api/posts/889e9574-e0d9-4639-a362-835f4ffab789/comment responded 200 in 244.7724 ms
+2026-06-06 23:47:20.297 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/posts/889e9574-e0d9-4639-a362-835f4ffab789/comment - 200 null application/json; charset=utf-8 249.2576ms
+2026-06-06 23:47:20.319 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/posts/feed - application/json null
+2026-06-06 23:47:20.321 +05:30 [INF] Executing endpoint 'ProLink.API.Controllers.PostsController.GetFeed (backend)'
+2026-06-06 23:47:20.331 +05:30 [INF] Route matched with {action = "GetFeed", controller = "Posts"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[ProLink.Application.DTOs.Common.ApiResponse`1[ProLink.Application.DTOs.Common.PaginatedResponse`1[ProLink.Application.DTOs.Feed.PostDto]]]] GetFeed(Int32, Int32, System.Threading.CancellationToken) on controller ProLink.API.Controllers.PostsController (backend).
+2026-06-06 23:47:20.386 +05:30 [INF] Executed DbCommand (9ms) [Parameters=[@__userId_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN `c`.`UserId` = @__userId_0 THEN `c`.`ConnectedUserId`
+    ELSE `c`.`UserId`
+END
+FROM `Connections` AS `c`
+WHERE (`c`.`UserId` = @__userId_0) OR (`c`.`ConnectedUserId` = @__userId_0)
+2026-06-06 23:47:20.425 +05:30 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `Posts` AS `p`
+WHERE (`p`.`AuthorId` = 'e9d3c8be-7e43-477b-b19a-74e3dc6dc0ee') AND (`p`.`Privacy` <> 'OnlyMe')
+2026-06-06 23:47:20.449 +05:30 [INF] Executed DbCommand (5ms) [Parameters=[@__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`AuthorId`, `p`.`CompanyId`, `p`.`Content`, `p`.`CreatedAt`, `p`.`IsEdited`, `p`.`OriginalPostId`, `p`.`PostType`, `p`.`Privacy`, `p`.`UpdatedAt`
+FROM `Posts` AS `p`
+WHERE (`p`.`AuthorId` = 'e9d3c8be-7e43-477b-b19a-74e3dc6dc0ee') AND (`p`.`Privacy` <> 'OnlyMe')
+ORDER BY `p`.`CreatedAt` DESC
+LIMIT @__p_2 OFFSET @__p_1
+2026-06-06 23:47:20.459 +05:30 [INF] Executed DbCommand (6ms) [Parameters=[@__post_AuthorId_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`Bio`, `u`.`CoverPhotoUrl`, `u`.`CreatedAt`, `u`.`FirstName`, `u`.`Headline`, `u`.`IsHiring`, `u`.`LastName`, `u`.`Location`, `u`.`OpenToWork`, `u`.`ProfilePhotoUrl`, `u`.`ProfileUrl`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserProfiles` AS `u`
+WHERE `u`.`UserId` = @__post_AuthorId_0
+2026-06-06 23:47:20.462 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__post_Id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `PostReactions` AS `p`
+WHERE `p`.`PostId` = @__post_Id_0
+2026-06-06 23:47:20.465 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__post_Id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `Comments` AS `c`
+WHERE `c`.`PostId` = @__post_Id_0
+2026-06-06 23:47:20.469 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@__post_Id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT `p`.`Id`, `p`.`CreatedAt`, `p`.`MediaType`, `p`.`OrderIndex`, `p`.`PostId`, `p`.`ThumbnailUrl`, `p`.`UpdatedAt`, `p`.`Url`
+FROM `PostMedia` AS `p`
+WHERE `p`.`PostId` = @__post_Id_0
+2026-06-06 23:47:20.472 +05:30 [INF] Executing OkObjectResult, writing value of type 'ProLink.Application.DTOs.Common.ApiResponse`1[[ProLink.Application.DTOs.Common.PaginatedResponse`1[[ProLink.Application.DTOs.Feed.PostDto, backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-06-06 23:47:20.485 +05:30 [INF] Executed action ProLink.API.Controllers.PostsController.GetFeed (backend) in 153.1668ms
+2026-06-06 23:47:20.486 +05:30 [INF] Executed endpoint 'ProLink.API.Controllers.PostsController.GetFeed (backend)'
+2026-06-06 23:47:20.486 +05:30 [INF] HTTP GET /api/posts/feed responded 200 in 165.8301 ms
+2026-06-06 23:47:20.487 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/posts/feed - 200 null application/json; charset=utf-8 167.3049ms
+2026-06-06 23:47:20.547 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/network/suggestions - application/json null
+2026-06-06 23:47:20.550 +05:30 [INF] Executing endpoint 'ProLink.API.Controllers.NetworkController.GetSuggestions (backend)'
+2026-06-06 23:47:20.571 +05:30 [INF] Route matched with {action = "GetSuggestions", controller = "Network"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[ProLink.Application.DTOs.Common.ApiResponse`1[System.Collections.Generic.IReadOnlyList`1[ProLink.Application.DTOs.Network.SuggestionDto]]]] GetSuggestions(Int32, System.Threading.CancellationToken) on controller ProLink.API.Controllers.NetworkController (backend).
+2026-06-06 23:47:20.597 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[@__userId_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `c`.`ConnectedUserId`
+FROM `Connections` AS `c`
+WHERE `c`.`UserId` = @__userId_0
+2026-06-06 23:47:20.633 +05:30 [INF] Executed DbCommand (9ms) [Parameters=[@__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`Bio`, `u`.`CoverPhotoUrl`, `u`.`CreatedAt`, `u`.`FirstName`, `u`.`Headline`, `u`.`IsHiring`, `u`.`LastName`, `u`.`Location`, `u`.`OpenToWork`, `u`.`ProfilePhotoUrl`, `u`.`ProfileUrl`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserProfiles` AS `u`
+WHERE `u`.`UserId` <> 'e9d3c8be-7e43-477b-b19a-74e3dc6dc0ee'
+ORDER BY `u`.`CreatedAt` DESC
+LIMIT @__p_1
+2026-06-06 23:47:20.666 +05:30 [INF] Executing OkObjectResult, writing value of type 'ProLink.Application.DTOs.Common.ApiResponse`1[[System.Collections.Generic.IReadOnlyList`1[[ProLink.Application.DTOs.Network.SuggestionDto, backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-06-06 23:47:20.674 +05:30 [INF] Executed action ProLink.API.Controllers.NetworkController.GetSuggestions (backend) in 102.7259ms
+2026-06-06 23:47:20.674 +05:30 [INF] Executed endpoint 'ProLink.API.Controllers.NetworkController.GetSuggestions (backend)'
+2026-06-06 23:47:20.675 +05:30 [INF] HTTP GET /api/network/suggestions responded 200 in 126.1692 ms
+2026-06-06 23:47:20.675 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/network/suggestions - 200 null application/json; charset=utf-8 128.5374ms
+2026-06-06 23:47:20.748 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/network/connections - application/json null
+2026-06-06 23:47:20.754 +05:30 [INF] Executing endpoint 'ProLink.API.Controllers.NetworkController.GetConnections (backend)'
+2026-06-06 23:47:20.778 +05:30 [INF] Route matched with {action = "GetConnections", controller = "Network"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[ProLink.Application.DTOs.Common.ApiResponse`1[ProLink.Application.DTOs.Common.PaginatedResponse`1[ProLink.Application.DTOs.Network.ConnectionDto]]]] GetConnections(Int32, Int32, System.Threading.CancellationToken) on controller ProLink.API.Controllers.NetworkController (backend).
+2026-06-06 23:47:20.806 +05:30 [INF] Executed DbCommand (7ms) [Parameters=[@__userId_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `Connections` AS `c`
+WHERE (`c`.`UserId` = @__userId_0) OR (`c`.`ConnectedUserId` = @__userId_0)
+2026-06-06 23:47:20.827 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (Size = 255), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `c`.`Id`, `c`.`ConnectedAt`, `c`.`ConnectedUserId`, `c`.`CreatedAt`, `c`.`UpdatedAt`, `c`.`UserId`
+FROM `Connections` AS `c`
+WHERE (`c`.`UserId` = @__userId_0) OR (`c`.`ConnectedUserId` = @__userId_0)
+ORDER BY `c`.`ConnectedAt` DESC
+LIMIT @__p_2 OFFSET @__p_1
+2026-06-06 23:47:20.829 +05:30 [INF] Executing OkObjectResult, writing value of type 'ProLink.Application.DTOs.Common.ApiResponse`1[[ProLink.Application.DTOs.Common.PaginatedResponse`1[[ProLink.Application.DTOs.Network.ConnectionDto, backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-06-06 23:47:20.847 +05:30 [INF] Executed action ProLink.API.Controllers.NetworkController.GetConnections (backend) in 68.9259ms
+2026-06-06 23:47:20.847 +05:30 [INF] Executed endpoint 'ProLink.API.Controllers.NetworkController.GetConnections (backend)'
+2026-06-06 23:47:20.848 +05:30 [INF] HTTP GET /api/network/connections responded 200 in 94.0577 ms
+2026-06-06 23:47:20.848 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/network/connections - 200 null application/json; charset=utf-8 100.3304ms
+2026-06-06 23:47:20.911 +05:30 [ERR] An error occurred using the connection to database 'linkedin' on server 'localhost'.
+2026-06-06 23:47:20.919 +05:30 [INF] Executed action ProLink.API.Controllers.AuthController.Register (backend) in 13580.5851ms
+2026-06-06 23:47:20.921 +05:30 [INF] Executed endpoint 'ProLink.API.Controllers.AuthController.Register (backend)'
+2026-06-06 23:47:20.962 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/messaging/conversations - application/json null
+2026-06-06 23:47:20.964 +05:30 [INF] Executing endpoint 'ProLink.API.Controllers.MessagingController.GetConversations (backend)'
+2026-06-06 23:47:20.989 +05:30 [INF] Route matched with {action = "GetConversations", controller = "Messaging"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[ProLink.Application.DTOs.Common.ApiResponse`1[ProLink.Application.DTOs.Common.PaginatedResponse`1[ProLink.Application.DTOs.Messaging.ConversationDto]]]] GetConversations(Int32, Int32, System.Threading.CancellationToken) on controller ProLink.API.Controllers.MessagingController (backend).
+2026-06-06 23:47:20.922 +05:30 [ERR] HTTP POST /api/auth/register responded 500 in 13704.4263 ms
+System.OperationCanceledException: The operation was canceled.
+   at System.Threading.CancellationToken.ThrowOperationCanceledException()
+   at System.Threading.CancellationToken.ThrowIfCancellationRequested()
+   at MySqlConnector.MySqlConnection.OpenAsync(Nullable`1 ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlConnection.cs:line 390
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Pomelo.EntityFrameworkCore.MySql.Storage.Internal.MySqlRelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Pomelo.EntityFrameworkCore.MySql.Storage.Internal.MySqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at ProLink.Infrastructure.Repositories.GenericRepository`1.ListAsync(Expression`1 predicate, CancellationToken cancellationToken) in C:\Users\jonadh.ef\OneDrive - NeST Group\Documents\codes\Linkedin\backend\Data\GenericRepository.cs:line 35
+   at ProLink.Application.Services.AuthService.GetUserRolesAsync(String userId, CancellationToken cancellationToken) in C:\Users\jonadh.ef\OneDrive - NeST Group\Documents\codes\Linkedin\backend\Services\AuthService.cs:line 292
+   at ProLink.Application.Services.AuthService.BuildLoginResponseAsync(User user, String ipAddress, CancellationToken cancellationToken) in C:\Users\jonadh.ef\OneDrive - NeST Group\Documents\codes\Linkedin\backend\Services\AuthService.cs:line 261
+   at ProLink.Application.Services.AuthService.RegisterAsync(RegisterRequest request, CancellationToken cancellationToken) in C:\Users\jonadh.ef\OneDrive - NeST Group\Documents\codes\Linkedin\backend\Services\AuthService.cs:line 72
+   at ProLink.API.Controllers.AuthController.Register(RegisterRequest request, CancellationToken cancellationToken) in C:\Users\jonadh.ef\OneDrive - NeST Group\Documents\codes\Linkedin\backend\Controllers\AuthController.cs:line 21
+   at lambda_method377(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-06-06 23:47:21.069 +05:30 [INF] Executed DbCommand (6ms) [Parameters=[@__userId_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `c`.`ConversationId`
+FROM `ConversationParticipants` AS `c`
+WHERE (`c`.`UserId` = @__userId_0) AND `c`.`LeftAt` IS NULL
+2026-06-06 23:47:21.073 +05:30 [ERR] An unhandled exception occurred: The operation was canceled.
+System.OperationCanceledException: The operation was canceled.
+   at System.Threading.CancellationToken.ThrowOperationCanceledException()
+   at System.Threading.CancellationToken.ThrowIfCancellationRequested()
+   at MySqlConnector.MySqlConnection.OpenAsync(Nullable`1 ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlConnection.cs:line 390
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Pomelo.EntityFrameworkCore.MySql.Storage.Internal.MySqlRelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Pomelo.EntityFrameworkCore.MySql.Storage.Internal.MySqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at ProLink.Infrastructure.Repositories.GenericRepository`1.ListAsync(Expression`1 predicate, CancellationToken cancellationToken) in C:\Users\jonadh.ef\OneDrive - NeST Group\Documents\codes\Linkedin\backend\Data\GenericRepository.cs:line 35
+   at ProLink.Application.Services.AuthService.GetUserRolesAsync(String userId, CancellationToken cancellationToken) in C:\Users\jonadh.ef\OneDrive - NeST Group\Documents\codes\Linkedin\backend\Services\AuthService.cs:line 292
+   at ProLink.Application.Services.AuthService.BuildLoginResponseAsync(User user, String ipAddress, CancellationToken cancellationToken) in C:\Users\jonadh.ef\OneDrive - NeST Group\Documents\codes\Linkedin\backend\Services\AuthService.cs:line 261
+   at ProLink.Application.Services.AuthService.RegisterAsync(RegisterRequest request, CancellationToken cancellationToken) in C:\Users\jonadh.ef\OneDrive - NeST Group\Documents\codes\Linkedin\backend\Services\AuthService.cs:line 72
+   at ProLink.API.Controllers.AuthController.Register(RegisterRequest request, CancellationToken cancellationToken) in C:\Users\jonadh.ef\OneDrive - NeST Group\Documents\codes\Linkedin\backend\Controllers\AuthController.cs:line 21
+   at lambda_method377(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at ProLink.API.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\jonadh.ef\OneDrive - NeST Group\Documents\codes\Linkedin\backend\Middleware\ExceptionHandlingMiddleware.cs:line 23
+2026-06-06 23:47:21.092 +05:30 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `Conversations` AS `c`
+WHERE FALSE
+2026-06-06 23:47:21.096 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/auth/register - 500 null application/json 13881.8082ms
+2026-06-06 23:47:21.112 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `c`.`Id`, `c`.`CreatedAt`, `c`.`CreatedById`, `c`.`Name`, `c`.`Type`, `c`.`UpdatedAt`
+FROM `Conversations` AS `c`
+WHERE FALSE
+ORDER BY `c`.`CreatedAt` DESC
+LIMIT @__p_2 OFFSET @__p_1
+2026-06-06 23:47:21.113 +05:30 [INF] Executing OkObjectResult, writing value of type 'ProLink.Application.DTOs.Common.ApiResponse`1[[ProLink.Application.DTOs.Common.PaginatedResponse`1[[ProLink.Application.DTOs.Messaging.ConversationDto, backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-06-06 23:47:21.137 +05:30 [INF] Executed action ProLink.API.Controllers.MessagingController.GetConversations (backend) in 147.9127ms
+2026-06-06 23:47:21.137 +05:30 [INF] Executed endpoint 'ProLink.API.Controllers.MessagingController.GetConversations (backend)'
+2026-06-06 23:47:21.138 +05:30 [INF] HTTP GET /api/messaging/conversations responded 200 in 173.9716 ms
+2026-06-06 23:47:21.138 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/messaging/conversations - 200 null application/json; charset=utf-8 176.3025ms
+2026-06-06 23:47:21.153 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/jobs?query=engineer - application/json null
+2026-06-06 23:47:21.166 +05:30 [INF] Executing endpoint 'ProLink.API.Controllers.JobsController.SearchJobs (backend)'
+2026-06-06 23:47:21.176 +05:30 [INF] Route matched with {action = "SearchJobs", controller = "Jobs"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[ProLink.Application.DTOs.Common.ApiResponse`1[ProLink.Application.DTOs.Common.PaginatedResponse`1[ProLink.Application.DTOs.Jobs.JobListingDto]]]] SearchJobs(System.String, Int32, Int32, System.Threading.CancellationToken) on controller ProLink.API.Controllers.JobsController (backend).
+2026-06-06 23:47:21.254 +05:30 [INF] Executed DbCommand (10ms) [Parameters=[@__q_0_contains='?' (Size = 200), @__q_0_contains_1='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `JobListings` AS `j`
+WHERE `j`.`IsActive` AND (((LOWER(`j`.`Title`) LIKE @__q_0_contains) OR (LOWER(`j`.`Description`) LIKE @__q_0_contains_1)) OR (`j`.`Location` IS NOT NULL AND (LOWER(`j`.`Location`) LIKE @__q_0_contains_1)))
+2026-06-06 23:47:21.274 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@__q_0_contains='?' (Size = 200), @__q_0_contains_1='?' (Size = 4000), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `j`.`Id`, `j`.`CompanyId`, `j`.`CreatedAt`, `j`.`Description`, `j`.`ExperienceLevel`, `j`.`ExpiresAt`, `j`.`IsActive`, `j`.`IsRemote`, `j`.`JobType`, `j`.`Location`, `j`.`PostedById`, `j`.`SalaryMax`, `j`.`SalaryMin`, `j`.`Title`, `j`.`UpdatedAt`
+FROM `JobListings` AS `j`
+WHERE `j`.`IsActive` AND (((LOWER(`j`.`Title`) LIKE @__q_0_contains) OR (LOWER(`j`.`Description`) LIKE @__q_0_contains_1)) OR (`j`.`Location` IS NOT NULL AND (LOWER(`j`.`Location`) LIKE @__q_0_contains_1)))
+ORDER BY `j`.`CreatedAt` DESC
+LIMIT @__p_2 OFFSET @__p_1
+2026-06-06 23:47:21.276 +05:30 [INF] Executing OkObjectResult, writing value of type 'ProLink.Application.DTOs.Common.ApiResponse`1[[ProLink.Application.DTOs.Common.PaginatedResponse`1[[ProLink.Application.DTOs.Jobs.JobListingDto, backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-06-06 23:47:21.321 +05:30 [INF] Executed action ProLink.API.Controllers.JobsController.SearchJobs (backend) in 144.6926ms
+2026-06-06 23:47:21.322 +05:30 [INF] Executed endpoint 'ProLink.API.Controllers.JobsController.SearchJobs (backend)'
+2026-06-06 23:47:21.322 +05:30 [INF] HTTP GET /api/jobs responded 200 in 167.8744 ms
+2026-06-06 23:47:21.322 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/jobs?query=engineer - 200 null application/json; charset=utf-8 168.9554ms
+2026-06-06 23:47:21.336 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/companies?query=Google - application/json null
+2026-06-06 23:47:21.338 +05:30 [INF] Executing endpoint 'ProLink.API.Controllers.CompaniesController.SearchCompanies (backend)'
+2026-06-06 23:47:21.349 +05:30 [INF] Route matched with {action = "SearchCompanies", controller = "Companies"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[ProLink.Application.DTOs.Common.ApiResponse`1[ProLink.Application.DTOs.Common.PaginatedResponse`1[ProLink.Application.DTOs.Companies.CompanyDto]]]] SearchCompanies(System.String, Int32, Int32, System.Threading.CancellationToken) on controller ProLink.API.Controllers.CompaniesController (backend).
+2026-06-06 23:47:21.371 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[@__q_0_contains='?' (Size = 200), @__q_0_contains_1='?' (Size = 100)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `Companies` AS `c`
+WHERE (LOWER(`c`.`Name`) LIKE @__q_0_contains) OR (`c`.`Industry` IS NOT NULL AND (LOWER(`c`.`Industry`) LIKE @__q_0_contains_1))
+2026-06-06 23:47:21.385 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__q_0_contains='?' (Size = 200), @__q_0_contains_1='?' (Size = 100), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `c`.`Id`, `c`.`BannerUrl`, `c`.`CreatedAt`, `c`.`CreatedById`, `c`.`Description`, `c`.`Founded`, `c`.`Headquarters`, `c`.`Industry`, `c`.`IsVerified`, `c`.`LogoUrl`, `c`.`Name`, `c`.`Size`, `c`.`UpdatedAt`, `c`.`Website`
+FROM `Companies` AS `c`
+WHERE (LOWER(`c`.`Name`) LIKE @__q_0_contains) OR (`c`.`Industry` IS NOT NULL AND (LOWER(`c`.`Industry`) LIKE @__q_0_contains_1))
+ORDER BY `c`.`CreatedAt` DESC
+LIMIT @__p_2 OFFSET @__p_1
+2026-06-06 23:47:21.386 +05:30 [INF] Executing OkObjectResult, writing value of type 'ProLink.Application.DTOs.Common.ApiResponse`1[[ProLink.Application.DTOs.Common.PaginatedResponse`1[[ProLink.Application.DTOs.Companies.CompanyDto, backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-06-06 23:47:21.395 +05:30 [INF] Executed action ProLink.API.Controllers.CompaniesController.SearchCompanies (backend) in 44.888ms
+2026-06-06 23:47:21.395 +05:30 [INF] Executed endpoint 'ProLink.API.Controllers.CompaniesController.SearchCompanies (backend)'
+2026-06-06 23:47:21.395 +05:30 [INF] HTTP GET /api/companies responded 200 in 58.6114 ms
+2026-06-06 23:47:21.395 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/companies?query=Google - 200 null application/json; charset=utf-8 59.3552ms
+2026-06-06 23:47:21.403 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/search?query=QA - application/json null
+2026-06-06 23:47:21.405 +05:30 [INF] Executing endpoint 'ProLink.API.Controllers.SearchController.Search (backend)'
+2026-06-06 23:47:21.414 +05:30 [INF] Route matched with {action = "Search", controller = "Search"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[ProLink.Application.DTOs.Common.ApiResponse`1[System.Collections.Generic.IReadOnlyList`1[ProLink.Application.DTOs.Search.SearchResultDto]]]] Search(System.String, System.String, Int32, System.Threading.CancellationToken) on controller ProLink.API.Controllers.SearchController (backend).
+2026-06-06 23:47:21.428 +05:30 [WRN] The query uses a row limiting operator ('Skip'/'Take') without an 'OrderBy' operator. This may lead to unpredictable results. If the 'Distinct' operator is used after 'OrderBy', then make sure to use the 'OrderBy' operator after 'Distinct' as the ordering would otherwise get erased.
+2026-06-06 23:47:21.437 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__q_0_contains='?' (Size = 100), @__q_0_contains_1='?' (Size = 220), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`Bio`, `u`.`CoverPhotoUrl`, `u`.`CreatedAt`, `u`.`FirstName`, `u`.`Headline`, `u`.`IsHiring`, `u`.`LastName`, `u`.`Location`, `u`.`OpenToWork`, `u`.`ProfilePhotoUrl`, `u`.`ProfileUrl`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserProfiles` AS `u`
+WHERE ((LOWER(`u`.`FirstName`) LIKE @__q_0_contains) OR (LOWER(`u`.`LastName`) LIKE @__q_0_contains)) OR (`u`.`Headline` IS NOT NULL AND (LOWER(`u`.`Headline`) LIKE @__q_0_contains_1))
+LIMIT @__p_1
+2026-06-06 23:47:21.444 +05:30 [WRN] The query uses a row limiting operator ('Skip'/'Take') without an 'OrderBy' operator. This may lead to unpredictable results. If the 'Distinct' operator is used after 'OrderBy', then make sure to use the 'OrderBy' operator after 'Distinct' as the ordering would otherwise get erased.
+2026-06-06 23:47:21.455 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__q_0_contains='?' (Size = 200), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `c`.`Id`, `c`.`BannerUrl`, `c`.`CreatedAt`, `c`.`CreatedById`, `c`.`Description`, `c`.`Founded`, `c`.`Headquarters`, `c`.`Industry`, `c`.`IsVerified`, `c`.`LogoUrl`, `c`.`Name`, `c`.`Size`, `c`.`UpdatedAt`, `c`.`Website`
+FROM `Companies` AS `c`
+WHERE LOWER(`c`.`Name`) LIKE @__q_0_contains
+LIMIT @__p_1
+2026-06-06 23:47:21.458 +05:30 [WRN] The query uses a row limiting operator ('Skip'/'Take') without an 'OrderBy' operator. This may lead to unpredictable results. If the 'Distinct' operator is used after 'OrderBy', then make sure to use the 'OrderBy' operator after 'Distinct' as the ordering would otherwise get erased.
+2026-06-06 23:47:21.468 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__q_0_contains='?' (Size = 200), @__q_0_contains_1='?' (Size = 4000), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `j`.`Id`, `j`.`CompanyId`, `j`.`CreatedAt`, `j`.`Description`, `j`.`ExperienceLevel`, `j`.`ExpiresAt`, `j`.`IsActive`, `j`.`IsRemote`, `j`.`JobType`, `j`.`Location`, `j`.`PostedById`, `j`.`SalaryMax`, `j`.`SalaryMin`, `j`.`Title`, `j`.`UpdatedAt`
+FROM `JobListings` AS `j`
+WHERE `j`.`IsActive` AND ((LOWER(`j`.`Title`) LIKE @__q_0_contains) OR (LOWER(`j`.`Description`) LIKE @__q_0_contains_1))
+LIMIT @__p_1
+2026-06-06 23:47:21.472 +05:30 [INF] Executing OkObjectResult, writing value of type 'ProLink.Application.DTOs.Common.ApiResponse`1[[System.Collections.Generic.IReadOnlyList`1[[ProLink.Application.DTOs.Search.SearchResultDto, backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-06-06 23:47:21.480 +05:30 [INF] Executed action ProLink.API.Controllers.SearchController.Search (backend) in 65.5443ms
+2026-06-06 23:47:21.481 +05:30 [INF] Executed endpoint 'ProLink.API.Controllers.SearchController.Search (backend)'
+2026-06-06 23:47:21.481 +05:30 [INF] HTTP GET /api/search responded 200 in 77.1291 ms
+2026-06-06 23:47:21.481 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/search?query=QA - 200 null application/json; charset=utf-8 78.7325ms
+2026-06-06 23:47:21.499 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/search/suggestions?query=Q - application/json null
+2026-06-06 23:47:21.500 +05:30 [INF] Executing endpoint 'ProLink.API.Controllers.SearchController.GetSuggestions (backend)'
+2026-06-06 23:47:21.510 +05:30 [INF] Route matched with {action = "GetSuggestions", controller = "Search"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[ProLink.Application.DTOs.Common.ApiResponse`1[System.Collections.Generic.IReadOnlyList`1[ProLink.Application.DTOs.Search.SearchSuggestionDto]]]] GetSuggestions(System.String, System.Threading.CancellationToken) on controller ProLink.API.Controllers.SearchController (backend).
+2026-06-06 23:47:21.527 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@__q_0_contains='?' (Size = 100)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `UserProfiles` AS `u`
+WHERE (LOWER(`u`.`FirstName`) LIKE @__q_0_contains) OR (LOWER(`u`.`LastName`) LIKE @__q_0_contains)
+2026-06-06 23:47:21.536 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__q_0_contains='?' (Size = 200)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `Companies` AS `c`
+WHERE LOWER(`c`.`Name`) LIKE @__q_0_contains
+2026-06-06 23:47:21.544 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__q_0_contains='?' (Size = 200)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `JobListings` AS `j`
+WHERE `j`.`IsActive` AND (LOWER(`j`.`Title`) LIKE @__q_0_contains)
+2026-06-06 23:47:21.545 +05:30 [INF] Executing OkObjectResult, writing value of type 'ProLink.Application.DTOs.Common.ApiResponse`1[[System.Collections.Generic.IReadOnlyList`1[[ProLink.Application.DTOs.Search.SearchSuggestionDto, backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-06-06 23:47:21.552 +05:30 [INF] Executed action ProLink.API.Controllers.SearchController.GetSuggestions (backend) in 42.1927ms
+2026-06-06 23:47:21.552 +05:30 [INF] Executed endpoint 'ProLink.API.Controllers.SearchController.GetSuggestions (backend)'
+2026-06-06 23:47:21.553 +05:30 [INF] HTTP GET /api/search/suggestions responded 200 in 53.3780 ms
+2026-06-06 23:47:21.553 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/search/suggestions?query=Q - 200 null application/json; charset=utf-8 54.1174ms
+2026-06-06 23:47:21.587 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/notifications/unread-count - application/json null
+2026-06-06 23:47:21.588 +05:30 [INF] Executing endpoint 'ProLink.API.Controllers.NotificationsController.GetUnreadCount (backend)'
+2026-06-06 23:47:21.595 +05:30 [INF] Route matched with {action = "GetUnreadCount", controller = "Notifications"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[ProLink.Application.DTOs.Common.ApiResponse`1[System.Int32]]] GetUnreadCount(System.Threading.CancellationToken) on controller ProLink.API.Controllers.NotificationsController (backend).
+2026-06-06 23:47:21.612 +05:30 [INF] Executed DbCommand (5ms) [Parameters=[@__userId_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `Notifications` AS `n`
+WHERE (`n`.`UserId` = @__userId_0) AND NOT (`n`.`IsRead`)
+2026-06-06 23:47:21.614 +05:30 [INF] Executing OkObjectResult, writing value of type 'ProLink.Application.DTOs.Common.ApiResponse`1[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-06-06 23:47:21.617 +05:30 [INF] Executed action ProLink.API.Controllers.NotificationsController.GetUnreadCount (backend) in 21.8345ms
+2026-06-06 23:47:21.617 +05:30 [INF] Executed endpoint 'ProLink.API.Controllers.NotificationsController.GetUnreadCount (backend)'
+2026-06-06 23:47:21.619 +05:30 [INF] HTTP GET /api/notifications/unread-count responded 200 in 31.1193 ms
+2026-06-06 23:47:21.619 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/notifications/unread-count - 200 null application/json; charset=utf-8 31.7957ms
+2026-06-06 23:47:21.634 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/notifications - application/json null
+2026-06-06 23:47:21.635 +05:30 [INF] Executing endpoint 'ProLink.API.Controllers.NotificationsController.GetNotifications (backend)'
+2026-06-06 23:47:21.644 +05:30 [INF] Route matched with {action = "GetNotifications", controller = "Notifications"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[ProLink.Application.DTOs.Common.ApiResponse`1[ProLink.Application.DTOs.Common.PaginatedResponse`1[ProLink.Application.DTOs.Notification.NotificationDto]]]] GetNotifications(Int32, Int32, System.Threading.CancellationToken) on controller ProLink.API.Controllers.NotificationsController (backend).
+2026-06-06 23:47:21.670 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `Notifications` AS `n`
+WHERE `n`.`UserId` = @__userId_0
+2026-06-06 23:47:21.686 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (Size = 255), @__p_2='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `n`.`Id`, `n`.`Body`, `n`.`CreatedAt`, `n`.`IsRead`, `n`.`SourceEntityId`, `n`.`SourceEntityType`, `n`.`SourceUserId`, `n`.`Title`, `n`.`Type`, `n`.`UpdatedAt`, `n`.`UserId`
+FROM `Notifications` AS `n`
+WHERE `n`.`UserId` = @__userId_0
+ORDER BY `n`.`CreatedAt` DESC
+LIMIT @__p_2 OFFSET @__p_1
+2026-06-06 23:47:21.694 +05:30 [INF] Executing OkObjectResult, writing value of type 'ProLink.Application.DTOs.Common.ApiResponse`1[[ProLink.Application.DTOs.Common.PaginatedResponse`1[[ProLink.Application.DTOs.Notification.NotificationDto, backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-06-06 23:47:21.717 +05:30 [INF] Executed action ProLink.API.Controllers.NotificationsController.GetNotifications (backend) in 72.4045ms
+2026-06-06 23:47:21.719 +05:30 [INF] Executed endpoint 'ProLink.API.Controllers.NotificationsController.GetNotifications (backend)'
+2026-06-06 23:47:21.719 +05:30 [INF] HTTP GET /api/notifications responded 200 in 84.7473 ms
+2026-06-06 23:47:21.720 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/notifications - 200 null application/json; charset=utf-8 85.5965ms
+2026-06-06 23:47:21.744 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/admin/dashboard - application/json null
+2026-06-06 23:47:21.751 +05:30 [INF] Executing endpoint 'ProLink.API.Controllers.AdminController.GetDashboard (backend)'
+2026-06-06 23:47:21.759 +05:30 [INF] Route matched with {action = "GetDashboard", controller = "Admin"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[ProLink.Application.DTOs.Common.ApiResponse`1[ProLink.Application.DTOs.Admin.AdminDashboardDto]]] GetDashboard(System.Threading.CancellationToken) on controller ProLink.API.Controllers.AdminController (backend).
+2026-06-06 23:47:21.774 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `Users` AS `u`
+2026-06-06 23:47:21.785 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `Users` AS `u`
+WHERE `u`.`IsActive` AND NOT (`u`.`IsSuspended`)
+2026-06-06 23:47:21.793 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `Users` AS `u`
+WHERE `u`.`IsSuspended`
+2026-06-06 23:47:21.801 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `Posts` AS `p`
+2026-06-06 23:47:21.824 +05:30 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `Reports` AS `r`
+WHERE `r`.`Status` = 'Pending'
+2026-06-06 23:47:21.829 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `Companies` AS `c`
+2026-06-06 23:47:21.838 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `JobListings` AS `j`
+WHERE `j`.`IsActive`
+2026-06-06 23:47:21.839 +05:30 [INF] Executing OkObjectResult, writing value of type 'ProLink.Application.DTOs.Common.ApiResponse`1[[ProLink.Application.DTOs.Admin.AdminDashboardDto, backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-06-06 23:47:21.845 +05:30 [INF] Executed action ProLink.API.Controllers.AdminController.GetDashboard (backend) in 85.1605ms
+2026-06-06 23:47:21.845 +05:30 [INF] Executed endpoint 'ProLink.API.Controllers.AdminController.GetDashboard (backend)'
+2026-06-06 23:47:21.845 +05:30 [INF] HTTP GET /api/admin/dashboard responded 200 in 99.9847 ms
+2026-06-06 23:47:21.845 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/admin/dashboard - 200 null application/json; charset=utf-8 100.8096ms
+2026-06-06 23:47:21.863 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/admin/users - application/json null
+2026-06-06 23:47:21.872 +05:30 [INF] Executing endpoint 'ProLink.API.Controllers.AdminController.GetUsers (backend)'
+2026-06-06 23:47:21.880 +05:30 [INF] Route matched with {action = "GetUsers", controller = "Admin"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[ProLink.Application.DTOs.Common.ApiResponse`1[ProLink.Application.DTOs.Common.PaginatedResponse`1[ProLink.Application.DTOs.Admin.UserManagementDto]]]] GetUsers(Int32, Int32, System.String, System.Threading.CancellationToken) on controller ProLink.API.Controllers.AdminController (backend).
+2026-06-06 23:47:21.898 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `Users` AS `u`
+2026-06-06 23:47:21.913 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`AccessFailedCount`, `u`.`ConcurrencyStamp`, `u`.`CreatedAt`, `u`.`Email`, `u`.`EmailConfirmed`, `u`.`IsActive`, `u`.`IsSuspended`, `u`.`LockoutEnabled`, `u`.`LockoutEnd`, `u`.`NormalizedEmail`, `u`.`NormalizedUserName`, `u`.`PasswordHash`, `u`.`PhoneNumber`, `u`.`PhoneNumberConfirmed`, `u`.`SecurityStamp`, `u`.`TwoFactorEnabled`, `u`.`TwoFactorSecret`, `u`.`UpdatedAt`, `u`.`UserName`
+FROM `Users` AS `u`
+ORDER BY `u`.`CreatedAt` DESC
+LIMIT @__p_1 OFFSET @__p_0
+2026-06-06 23:47:21.930 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__user_Id_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`Bio`, `u`.`CoverPhotoUrl`, `u`.`CreatedAt`, `u`.`FirstName`, `u`.`Headline`, `u`.`IsHiring`, `u`.`LastName`, `u`.`Location`, `u`.`OpenToWork`, `u`.`ProfilePhotoUrl`, `u`.`ProfileUrl`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserProfiles` AS `u`
+WHERE `u`.`UserId` = @__user_Id_0
+2026-06-06 23:47:21.939 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__user_Id_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`RoleId`
+FROM `UserRoles` AS `u`
+WHERE `u`.`UserId` = @__user_Id_0
+2026-06-06 23:47:21.941 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__user_Id_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`Bio`, `u`.`CoverPhotoUrl`, `u`.`CreatedAt`, `u`.`FirstName`, `u`.`Headline`, `u`.`IsHiring`, `u`.`LastName`, `u`.`Location`, `u`.`OpenToWork`, `u`.`ProfilePhotoUrl`, `u`.`ProfileUrl`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserProfiles` AS `u`
+WHERE `u`.`UserId` = @__user_Id_0
+2026-06-06 23:47:21.944 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__user_Id_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`RoleId`
+FROM `UserRoles` AS `u`
+WHERE `u`.`UserId` = @__user_Id_0
+2026-06-06 23:47:21.947 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__user_Id_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`Bio`, `u`.`CoverPhotoUrl`, `u`.`CreatedAt`, `u`.`FirstName`, `u`.`Headline`, `u`.`IsHiring`, `u`.`LastName`, `u`.`Location`, `u`.`OpenToWork`, `u`.`ProfilePhotoUrl`, `u`.`ProfileUrl`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserProfiles` AS `u`
+WHERE `u`.`UserId` = @__user_Id_0
+2026-06-06 23:47:21.950 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@__user_Id_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`RoleId`
+FROM `UserRoles` AS `u`
+WHERE `u`.`UserId` = @__user_Id_0
+2026-06-06 23:47:21.954 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__user_Id_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`Bio`, `u`.`CoverPhotoUrl`, `u`.`CreatedAt`, `u`.`FirstName`, `u`.`Headline`, `u`.`IsHiring`, `u`.`LastName`, `u`.`Location`, `u`.`OpenToWork`, `u`.`ProfilePhotoUrl`, `u`.`ProfileUrl`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserProfiles` AS `u`
+WHERE `u`.`UserId` = @__user_Id_0
+2026-06-06 23:47:21.958 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__user_Id_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`RoleId`
+FROM `UserRoles` AS `u`
+WHERE `u`.`UserId` = @__user_Id_0
+2026-06-06 23:47:21.961 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__user_Id_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`Bio`, `u`.`CoverPhotoUrl`, `u`.`CreatedAt`, `u`.`FirstName`, `u`.`Headline`, `u`.`IsHiring`, `u`.`LastName`, `u`.`Location`, `u`.`OpenToWork`, `u`.`ProfilePhotoUrl`, `u`.`ProfileUrl`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserProfiles` AS `u`
+WHERE `u`.`UserId` = @__user_Id_0
+2026-06-06 23:47:21.967 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@__user_Id_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`RoleId`
+FROM `UserRoles` AS `u`
+WHERE `u`.`UserId` = @__user_Id_0
+2026-06-06 23:47:21.971 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__user_Id_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`Bio`, `u`.`CoverPhotoUrl`, `u`.`CreatedAt`, `u`.`FirstName`, `u`.`Headline`, `u`.`IsHiring`, `u`.`LastName`, `u`.`Location`, `u`.`OpenToWork`, `u`.`ProfilePhotoUrl`, `u`.`ProfileUrl`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserProfiles` AS `u`
+WHERE `u`.`UserId` = @__user_Id_0
+2026-06-06 23:47:21.973 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__user_Id_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`RoleId`
+FROM `UserRoles` AS `u`
+WHERE `u`.`UserId` = @__user_Id_0
+2026-06-06 23:47:21.976 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__user_Id_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`Bio`, `u`.`CoverPhotoUrl`, `u`.`CreatedAt`, `u`.`FirstName`, `u`.`Headline`, `u`.`IsHiring`, `u`.`LastName`, `u`.`Location`, `u`.`OpenToWork`, `u`.`ProfilePhotoUrl`, `u`.`ProfileUrl`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserProfiles` AS `u`
+WHERE `u`.`UserId` = @__user_Id_0
+2026-06-06 23:47:21.978 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__user_Id_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`RoleId`
+FROM `UserRoles` AS `u`
+WHERE `u`.`UserId` = @__user_Id_0
+2026-06-06 23:47:21.981 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__user_Id_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`Bio`, `u`.`CoverPhotoUrl`, `u`.`CreatedAt`, `u`.`FirstName`, `u`.`Headline`, `u`.`IsHiring`, `u`.`LastName`, `u`.`Location`, `u`.`OpenToWork`, `u`.`ProfilePhotoUrl`, `u`.`ProfileUrl`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserProfiles` AS `u`
+WHERE `u`.`UserId` = @__user_Id_0
+2026-06-06 23:47:21.984 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__user_Id_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`RoleId`
+FROM `UserRoles` AS `u`
+WHERE `u`.`UserId` = @__user_Id_0
+2026-06-06 23:47:21.987 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__user_Id_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`Bio`, `u`.`CoverPhotoUrl`, `u`.`CreatedAt`, `u`.`FirstName`, `u`.`Headline`, `u`.`IsHiring`, `u`.`LastName`, `u`.`Location`, `u`.`OpenToWork`, `u`.`ProfilePhotoUrl`, `u`.`ProfileUrl`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserProfiles` AS `u`
+WHERE `u`.`UserId` = @__user_Id_0
+2026-06-06 23:47:21.990 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__user_Id_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`RoleId`
+FROM `UserRoles` AS `u`
+WHERE `u`.`UserId` = @__user_Id_0
+2026-06-06 23:47:21.993 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__user_Id_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`Bio`, `u`.`CoverPhotoUrl`, `u`.`CreatedAt`, `u`.`FirstName`, `u`.`Headline`, `u`.`IsHiring`, `u`.`LastName`, `u`.`Location`, `u`.`OpenToWork`, `u`.`ProfilePhotoUrl`, `u`.`ProfileUrl`, `u`.`UpdatedAt`, `u`.`UserId`
+FROM `UserProfiles` AS `u`
+WHERE `u`.`UserId` = @__user_Id_0
+2026-06-06 23:47:21.996 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__user_Id_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`RoleId`
+FROM `UserRoles` AS `u`
+WHERE `u`.`UserId` = @__user_Id_0
+2026-06-06 23:47:21.997 +05:30 [INF] Executing OkObjectResult, writing value of type 'ProLink.Application.DTOs.Common.ApiResponse`1[[ProLink.Application.DTOs.Common.PaginatedResponse`1[[ProLink.Application.DTOs.Admin.UserManagementDto, backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-06-06 23:47:22.008 +05:30 [INF] Executed action ProLink.API.Controllers.AdminController.GetUsers (backend) in 128.5688ms
+2026-06-06 23:47:22.009 +05:30 [INF] Executed endpoint 'ProLink.API.Controllers.AdminController.GetUsers (backend)'
+2026-06-06 23:47:22.009 +05:30 [INF] HTTP GET /api/admin/users responded 200 in 142.8857 ms
+2026-06-06 23:47:22.009 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/admin/users - 200 null application/json; charset=utf-8 145.8044ms
+2026-06-06 23:51:44.524 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - null null
+2026-06-06 23:51:44.787 +05:30 [INF] CORS policy execution successful.
+2026-06-06 23:51:44.897 +05:30 [INF] HTTP OPTIONS /api/auth/login responded 204 in 270.0290 ms
+2026-06-06 23:51:44.907 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - 204 null null 437.7229ms
+2026-06-06 23:51:44.954 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/auth/login - application/json 53
+2026-06-06 23:51:44.959 +05:30 [INF] CORS policy execution successful.
+2026-06-06 23:51:45.038 +05:30 [INF] Executing endpoint 'ProLink.API.Controllers.AuthController.Login (backend)'
+2026-06-06 23:51:45.080 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[ProLink.Application.DTOs.Common.ApiResponse`1[ProLink.Application.DTOs.Auth.LoginResponse]]] Login(ProLink.Application.DTOs.Auth.LoginRequest, System.Threading.CancellationToken) on controller ProLink.API.Controllers.AuthController (backend).
+2026-06-06 23:51:46.248 +05:30 [INF] Executed DbCommand (251ms) [Parameters=[@__email_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`AccessFailedCount`, `u`.`ConcurrencyStamp`, `u`.`CreatedAt`, `u`.`Email`, `u`.`EmailConfirmed`, `u`.`IsActive`, `u`.`IsSuspended`, `u`.`LockoutEnabled`, `u`.`LockoutEnd`, `u`.`NormalizedEmail`, `u`.`NormalizedUserName`, `u`.`PasswordHash`, `u`.`PhoneNumber`, `u`.`PhoneNumberConfirmed`, `u`.`SecurityStamp`, `u`.`TwoFactorEnabled`, `u`.`TwoFactorSecret`, `u`.`UpdatedAt`, `u`.`UserName`
+FROM `Users` AS `u`
+WHERE `u`.`Email` = @__email_0
+2026-06-06 23:51:46.861 +05:30 [INF] Executed DbCommand (38ms) [Parameters=[@p19='?' (Size = 255), @p0='?' (DbType = Int32), @p1='?' (Size = 4000), @p20='?' (Size = 4000), @p2='?' (DbType = DateTime), @p3='?' (Size = 256), @p4='?' (DbType = Boolean), @p5='?' (DbType = Boolean), @p6='?' (DbType = Boolean), @p7='?' (DbType = Boolean), @p8='?' (DbType = DateTimeOffset), @p9='?' (Size = 256), @p10='?' (Size = 256), @p11='?' (Size = 4000), @p12='?' (Size = 4000), @p13='?' (DbType = Boolean), @p14='?' (Size = 4000), @p15='?' (DbType = Boolean), @p16='?' (Size = 512), @p17='?' (DbType = DateTime), @p18='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+UPDATE `Users` SET `AccessFailedCount` = @p0, `ConcurrencyStamp` = @p1, `CreatedAt` = @p2, `Email` = @p3, `EmailConfirmed` = @p4, `IsActive` = @p5, `IsSuspended` = @p6, `LockoutEnabled` = @p7, `LockoutEnd` = @p8, `NormalizedEmail` = @p9, `NormalizedUserName` = @p10, `PasswordHash` = @p11, `PhoneNumber` = @p12, `PhoneNumberConfirmed` = @p13, `SecurityStamp` = @p14, `TwoFactorEnabled` = @p15, `TwoFactorSecret` = @p16, `UpdatedAt` = @p17, `UserName` = @p18
+WHERE `Id` = @p19 AND `ConcurrencyStamp` = @p20;
+SELECT ROW_COUNT();
+2026-06-06 23:51:46.892 +05:30 [INF] Executed DbCommand (15ms) [Parameters=[@__userId_0='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`UserId`, `u`.`RoleId`
+FROM `UserRoles` AS `u`
+WHERE `u`.`UserId` = @__userId_0
+2026-06-06 23:51:46.942 +05:30 [INF] Executed DbCommand (19ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `r`.`Id`, `r`.`ConcurrencyStamp`, `r`.`Name`, `r`.`NormalizedName`
+FROM `Roles` AS `r`
+WHERE `r`.`Id` = 'f4a94ec6-6f74-425d-9978-fca77c2e80d7'
+2026-06-06 23:51:47.090 +05:30 [INF] Executed DbCommand (59ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime), @p2='?' (Size = 4000), @p3='?' (DbType = DateTime), @p4='?' (DbType = DateTime), @p5='?' (Size = 512), @p6='?' (DbType = DateTime), @p7='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+INSERT INTO `RefreshTokens` (`Id`, `CreatedAt`, `CreatedByIp`, `ExpiresAt`, `RevokedAt`, `Token`, `UpdatedAt`, `UserId`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+2026-06-06 23:51:47.116 +05:30 [INF] Executing OkObjectResult, writing value of type 'ProLink.Application.DTOs.Common.ApiResponse`1[[ProLink.Application.DTOs.Auth.LoginResponse, backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-06-06 23:51:47.153 +05:30 [INF] Executed action ProLink.API.Controllers.AuthController.Login (backend) in 2070.4905ms
+2026-06-06 23:51:47.153 +05:30 [INF] Executed endpoint 'ProLink.API.Controllers.AuthController.Login (backend)'
+2026-06-06 23:51:47.153 +05:30 [INF] HTTP POST /api/auth/login responded 200 in 2196.1879 ms
+2026-06-06 23:51:47.158 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/auth/login - 200 null application/json; charset=utf-8 2204.1329ms
