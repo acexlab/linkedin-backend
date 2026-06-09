@@ -29,8 +29,8 @@ public class SmtpEmailService : IEmailService
         _enableSsl = !bool.TryParse(configuration["Smtp:EnableSsl"], out var ssl) || ssl;
         _username = configuration["Smtp:Username"] ?? "";
         _password = configuration["Smtp:Password"] ?? "";
-        _fromEmail = configuration["Smtp:FromEmail"] ?? "noreply@prolink.com";
-        _fromName = configuration["Smtp:FromName"] ?? "ProLink";
+        _fromEmail = configuration["Smtp:FromEmail"] ?? "noreply@linkedin.com";
+        _fromName = configuration["Smtp:FromName"] ?? "LinkedIn";
 
         _bypassEmail = string.IsNullOrEmpty(_username) || string.IsNullOrEmpty(_password);
     }
@@ -63,8 +63,8 @@ public class SmtpEmailService : IEmailService
     }
 
     public Task SendVerificationEmailAsync(string to, string token, CancellationToken cancellationToken = default) =>
-        SendEmailAsync(to, "Verify your ProLink email", $"Your verification token: {token}", cancellationToken);
+        SendEmailAsync(to, "Verify your LinkedIn email", $"Your verification token: {token}", cancellationToken);
 
     public Task SendPasswordResetEmailAsync(string to, string token, CancellationToken cancellationToken = default) =>
-        SendEmailAsync(to, "Reset your ProLink password", $"Your password reset token: {token}", cancellationToken);
+        SendEmailAsync(to, "Reset your LinkedIn password", $"Your password reset token: {token}", cancellationToken);
 }

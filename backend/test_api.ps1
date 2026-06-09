@@ -5,7 +5,7 @@ $ApiUrl = "$BaseUrl/api"
 $ContentType = "application/json"
 
 Write-Host "==================================================" -ForegroundColor Cyan
-Write-Host "         ProLink API Integration Tester" -ForegroundColor Cyan
+Write-Host "         LinkedIn API Integration Tester" -ForegroundColor Cyan
 Write-Host "==================================================" -ForegroundColor Cyan
 
 # 1. Check if the server is running on port 5000
@@ -38,7 +38,7 @@ if (-not $portActive) {
 
 # Generate unique test user
 $randomId = Get-Random -Minimum 1000 -Maximum 9999
-$testEmail = "testuser_$randomId@prolink.com"
+$testEmail = "testuser_$randomId@linkedin.com"
 $testUsername = "testuser_$randomId"
 $testPassword = "Password123!"
 
@@ -131,7 +131,7 @@ if ($loginRes -and $loginRes.data) {
 
 # 5. Test Admin Login (SuperAdmin role endpoints verification)
 $adminLoginBody = @{
-    email    = "admin@prolink.com"
+    email    = "admin@linkedin.com"
     password = "Admin@123!"
 } | ConvertTo-Json
 $adminLoginRes = Test-Endpoint "/auth/login (Admin)" "POST" "$ApiUrl/auth/login" -body $adminLoginBody

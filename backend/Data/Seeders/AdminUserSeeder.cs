@@ -6,7 +6,7 @@ namespace ProLink.Infrastructure.Data.Seeders;
 
 public static class AdminUserSeeder
 {
-    private const string AdminEmail = "admin@prolink.com";
+    private const string AdminEmail = "admin@linkedin.com";
     private const string AdminPassword = "Admin@123!";
     private const string SuperAdminRole = "SuperAdmin";
 
@@ -60,7 +60,7 @@ public static class AdminUserSeeder
             UserId = adminUser.Id,
             FirstName = "System",
             LastName = "Administrator",
-            Headline = "ProLink Super Administrator",
+            Headline = "LinkedIn Super Administrator",
             CreatedAt = DateTime.UtcNow
         });
 

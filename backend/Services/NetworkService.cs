@@ -92,18 +92,18 @@ public class NetworkService : INetworkService
 
                 var emailBody = $@"
                 <div style='font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 8px;'>
-                    <h2 style='color: #0A66C2;'>ProLink Connection Request</h2>
+                    <h2 style='color: #0A66C2;'>LinkedIn Connection Request</h2>
                     <p>Hello,</p>
-                    <p><strong>{senderName}</strong> wants to connect with you on ProLink.</p>
+                    <p><strong>{senderName}</strong> wants to connect with you on LinkedIn.</p>
                     {(string.IsNullOrEmpty(request.Message) ? "" : $"<p style='background-color: #f4f6f9; padding: 15px; border-left: 4px solid #0A66C2; font-style: italic;'>\"{request.Message}\"</p>")}
                     <div style='margin-top: 25px;'>
                         <a href='http://localhost:4200/network' style='background-color: #0A66C2; color: white; padding: 10px 20px; text-decoration: none; border-radius: 20px; font-weight: bold; display: inline-block;'>View Invitation</a>
                     </div>
                     <hr style='border: 0; border-top: 1px solid #e0e0e0; margin: 25px 0;' />
-                    <p style='font-size: 12px; color: #777;'>You are receiving this email because someone invited you to connect on ProLink.</p>
+                    <p style='font-size: 12px; color: #777;'>You are receiving this email because someone invited you to connect on LinkedIn.</p>
                 </div>";
 
-                await _emailService.SendEmailAsync(receiverUser.Email, $"{senderName} wants to connect on ProLink", emailBody, cancellationToken);
+                await _emailService.SendEmailAsync(receiverUser.Email, $"{senderName} wants to connect on LinkedIn", emailBody, cancellationToken);
             }
         }
         catch

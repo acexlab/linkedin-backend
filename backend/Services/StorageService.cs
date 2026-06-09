@@ -8,7 +8,7 @@ public class StorageService : IStorageService
 
     public StorageService()
     {
-        _rootPath = Path.Combine(Path.GetTempPath(), "prolink-storage");
+        _rootPath = Path.Combine(Path.GetTempPath(), "linkedin-storage");
         Directory.CreateDirectory(_rootPath);
     }
 

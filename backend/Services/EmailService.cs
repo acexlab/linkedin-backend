@@ -19,8 +19,8 @@ public class EmailService : IEmailService
     }
 
     public Task SendVerificationEmailAsync(string to, string token, CancellationToken cancellationToken = default) =>
-        SendEmailAsync(to, "Verify your ProLink email", $"Verification token: {token}", cancellationToken);
+        SendEmailAsync(to, "Verify your LinkedIn email", $"Verification token: {token}", cancellationToken);
 
     public Task SendPasswordResetEmailAsync(string to, string token, CancellationToken cancellationToken = default) =>
-        SendEmailAsync(to, "Reset your ProLink password", $"Reset token: {token}", cancellationToken);
+        SendEmailAsync(to, "Reset your LinkedIn password", $"Reset token: {token}", cancellationToken);
 }

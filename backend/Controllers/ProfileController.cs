@@ -273,6 +273,46 @@ public class ProfileController : ApiControllerBase
         return OkResponse(dtos, "Skills retrieved.");
     }
 
+    [HttpPut("skills")]
+    public async Task<ActionResult<ApiResponse<IEnumerable<SkillDto>>>> UpdateSkills([FromBody] IEnumerable<string> skillNames, CancellationToken cancellationToken)
+    {
+        var existingSkills = await _unitOfWork.UserSkills.ListAsync(s => s.UserId == UserId, cancellationToken);
+        foreach (var skill in existingSkills)
+        {
+            _unitOfWork.UserSkills.Remove(skill);
+        }
+
+        int order = 0;
+        var newSkills = new List<UserSkill>();
+        foreach (var name in skillNames)
+        {
+            if (string.IsNullOrWhiteSpace(name)) continue;
+            var skill = new UserSkill
+            {
+                Id = Guid.NewGuid(),
+                UserId = UserId,
+                SkillName = name.Trim(),
+                OrderIndex = order++,
+                CreatedAt = DateTime.UtcNow
+            };
+            await _unitOfWork.UserSkills.AddAsync(skill, cancellationToken);
+            newSkills.Add(skill);
+        }
+
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+        var dtos = newSkills.Select(s => new SkillDto
+        {
+            Id = s.Id,
+            SkillName = s.SkillName,
+            OrderIndex = s.OrderIndex,
+            EndorsementCount = 0
+        });
+
+        return OkResponse(dtos, "Skills updated successfully.");
+    }
+
+
     [HttpDelete("skills/{id}")]
     public async Task<ActionResult<ApiResponse<object>>> DeleteSkill(Guid id, CancellationToken cancellationToken)
     {

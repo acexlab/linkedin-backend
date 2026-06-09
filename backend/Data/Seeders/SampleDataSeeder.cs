@@ -13,7 +13,7 @@ public static class SampleDataSeeder
             return;
         }
 
-        var admin = await context.Users.FirstOrDefaultAsync(u => u.Email == "admin@prolink.com", cancellationToken);
+        var admin = await context.Users.FirstOrDefaultAsync(u => u.Email == "admin@linkedin.com", cancellationToken);
         if (admin is null)
         {
             return;
@@ -22,7 +22,7 @@ public static class SampleDataSeeder
         var hashtag = new Hashtag
         {
             Id = Guid.NewGuid(),
-            Name = "prolink",
+            Name = "linkedin",
             PostCount = 1,
             CreatedAt = DateTime.UtcNow
         };
@@ -31,7 +31,7 @@ public static class SampleDataSeeder
         {
             Id = Guid.NewGuid(),
             AuthorId = admin.Id,
-            Content = "Welcome to ProLink! Connect, share, and grow your professional network.",
+            Content = "Welcome to LinkedIn! Connect, share, and grow your professional network.",
             PostType = PostType.Text,
             Privacy = PostPrivacy.Public,
             CreatedAt = DateTime.UtcNow

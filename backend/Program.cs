@@ -20,7 +20,7 @@ Log.Logger = new LoggerConfiguration()
     .ReadFrom.Configuration(builder.Configuration)
     .Enrich.FromLogContext()
     .WriteTo.Console()
-    .WriteTo.File("Logs/prolink-.txt", rollingInterval: RollingInterval.Day)
+    .WriteTo.File("Logs/linkedin-.txt", rollingInterval: RollingInterval.Day)
     .CreateLogger();
 
 builder.Host.UseSerilog();
@@ -68,8 +68,8 @@ builder.Services.AddAuthentication(options =>
         ValidateAudience = true,
         ValidateLifetime = true,
         ValidateIssuerSigningKey = true,
-        ValidIssuer = string.IsNullOrEmpty(jwtSettings.Issuer) ? "ProLink" : jwtSettings.Issuer,
-        ValidAudience = string.IsNullOrEmpty(jwtSettings.Audience) ? "ProLink" : jwtSettings.Audience,
+        ValidIssuer = string.IsNullOrEmpty(jwtSettings.Issuer) ? "LinkedIn" : jwtSettings.Issuer,
+        ValidAudience = string.IsNullOrEmpty(jwtSettings.Audience) ? "LinkedIn" : jwtSettings.Audience,
         IssuerSigningKey = new SymmetricSecurityKey(key),
         ClockSkew = TimeSpan.Zero
     };
@@ -99,7 +99,7 @@ builder.Services.AddScoped<IRealTimeMessagingService, RealTimeMessagingService>(
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
-    c.SwaggerDoc("v1", new OpenApiInfo { Title = "ProLink API", Version = "v1" });
+    c.SwaggerDoc("v1", new OpenApiInfo { Title = "LinkedIn API", Version = "v1" });
     
     var securityScheme = new OpenApiSecurityScheme
     {
@@ -130,7 +130,7 @@ app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.UseSwagger();
 app.UseSwaggerUI(c =>
 {
-    c.SwaggerEndpoint("/swagger/v1/swagger.json", "ProLink API v1");
+    c.SwaggerEndpoint("/swagger/v1/swagger.json", "LinkedIn API v1");
     c.RoutePrefix = string.Empty; // Serve Swagger UI at app's root URL
 });
 
@@ -163,21 +163,38 @@ app.MapGet("/tests", async context =>
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
-    try
+    var logger = services.GetRequiredService<ILogger<Program>>();
+    var context = services.GetRequiredService<ProLinkDbContext>();
+
+    int retries = 10;
+    while (retries > 0)
     {
-        var context = services.GetRequiredService<ProLinkDbContext>();
-        if (context.Database.IsRelational())
+        try
         {
-            await context.Database.MigrateAsync();
+            if (context.Database.IsRelational())
+            {
+                logger.LogInformation("Applying database migrations...");
+                await context.Database.MigrateAsync();
+            }
+            await RoleSeeder.SeedAsync(context);
+            await AdminUserSeeder.SeedAsync(context);
+            await SampleDataSeeder.SeedAsync(context);
+            logger.LogInformation("Database migration and seeding completed successfully.");
+            break;
         }
-        await RoleSeeder.SeedAsync(context);
-        await AdminUserSeeder.SeedAsync(context);
-        await SampleDataSeeder.SeedAsync(context);
-    }
-    catch (Exception ex)
-    {
-        var logger = services.GetRequiredService<ILogger<Program>>();
-        logger.LogError(ex, "An error occurred while migrating or seeding the database.");
+        catch (Exception ex)
+        {
+            retries--;
+            logger.LogWarning("MySQL is starting up. Connection failed. Retries remaining: {Retries}. Error: {Message}", retries, ex.Message);
+            if (retries == 0)
+            {
+                logger.LogError(ex, "Failed to migrate database after all retries.");
+            }
+            else
+            {
+                await Task.Delay(5000); // Wait 5 seconds before retrying
+            }
+        }
     }
 }
 

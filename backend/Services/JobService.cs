@@ -117,7 +117,7 @@ public class JobService : IJobService
                         JobId = job.Id,
                         ApplicantId = p.UserId,
                         ResumeUrl = "auto_applied_resume.pdf",
-                        CoverLetter = "Automatically applied via ProLink Auto Job Applier.",
+                        CoverLetter = "Automatically applied via LinkedIn Auto Job Applier.",
                         Status = ApplicationStatus.Applied,
                         AppliedAt = DateTime.UtcNow,
                         CreatedAt = DateTime.UtcNow
@@ -142,7 +142,7 @@ public class JobService : IJobService
                             await _emailService.SendEmailAsync(
                                 user.Email,
                                 $"[Auto-Applied] Application submitted for {job.Title}",
-                                $"Hello {p.FirstName},\n\nYour ProLink Auto Job Applier has automatically submitted an application on your behalf for the role: {job.Title}.\n\nLocation: {job.Location}\nType: {job.JobType}\n\nBest of luck!\nProLink Team",
+                                $"Hello {p.FirstName},\n\nYour LinkedIn Auto Job Applier has automatically submitted an application on your behalf for the role: {job.Title}.\n\nLocation: {job.Location}\nType: {job.JobType}\n\nBest of luck!\nLinkedIn Team",
                                 cancellationToken);
                         }
                         catch
@@ -239,7 +239,7 @@ public class JobService : IJobService
                             <a href='http://localhost:4200/jobs' style='background-color: #0A66C2; color: white; padding: 10px 20px; text-decoration: none; border-radius: 20px; font-weight: bold; display: inline-block;'>View Job Dashboard</a>
                         </div>
                         <hr style='border: 0; border-top: 1px solid #e0e0e0; margin: 25px 0;' />
-                        <p style='font-size: 12px; color: #777;'>You are receiving this email to keep you updated on your job application status on ProLink.</p>
+                        <p style='font-size: 12px; color: #777;'>You are receiving this email to keep you updated on your job application status on LinkedIn.</p>
                     </div>";
                 }
                 else
@@ -253,7 +253,7 @@ public class JobService : IJobService
                         <p>Unfortunately, we will not be moving forward with your application at this time.</p>
                         <p>We wish you all the best in your job search.</p>
                         <hr style='border: 0; border-top: 1px solid #e0e0e0; margin: 25px 0;' />
-                        <p style='font-size: 12px; color: #777;'>You are receiving this email to keep you updated on your job application status on ProLink.</p>
+                        <p style='font-size: 12px; color: #777;'>You are receiving this email to keep you updated on your job application status on LinkedIn.</p>
                     </div>";
                 }
 
