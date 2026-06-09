@@ -1,0 +1,120 @@
+@baseUrl = http://localhost:5000/api
+@contentType = application/json
+
+# ==========================================
+# 1. AUTHENTICATION & AUTHORIZATION
+# ==========================================
+
+### Register a New User
+# @name register
+POST {{baseUrl}}/auth/register
+Content-Type: {{contentType}}
+
+{
+  "email": "testuser@prolink.com",
+  "password": "Password123!",
+  "userName": "testuser",
+  "firstName": "Test",
+  "lastName": "User"
+}
+
+### Login
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: {{contentType}}
+
+{
+  "email": "testuser@prolink.com",
+  "password": "Password123!"
+}
+
+### Get Access Token from Login Response
+@token = {{login.response.body.data.accessToken}}
+
+# ==========================================
+# 2. USER PROFILE ENDPOINTS
+# ==========================================
+
+### Get My Profile
+GET {{baseUrl}}/profile/me
+Authorization: Bearer {{token}}
+
+### Update My Profile
+PUT {{baseUrl}}/profile
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "firstName": "Test Updated",
+  "lastName": "User Updated",
+  "headline": "Software Engineer at ProLink",
+  "bio": "Building enterprise-grade LinkedIn clones using .NET 8.",
+  "location": "San Francisco, CA",
+  "openToWork": true
+}
+
+### Add Experience to Profile
+POST {{baseUrl}}/profile/experience
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "company": "ProLink Corp",
+  "title": "Senior Software Engineer",
+  "startDate": "2024-01-01T00:00:00Z",
+  "isCurrent": true,
+  "description": "Led the development of clean architecture backend services."
+}
+
+# ==========================================
+# 3. POSTS & FEED ENDPOINTS
+# ==========================================
+
+### Create a Post (Text Only)
+# @name createPost
+POST {{baseUrl}}/posts
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "content": "Hello LinkedIn community! Extremely excited to share the launch of ProLink clone.",
+  "postType": 0,
+  "privacy": 0
+}
+
+### Save Created Post ID
+@postId = {{createPost.response.body.data.id}}
+
+### Get Feed
+GET {{baseUrl}}/posts/feed?page=1&pageSize=10
+Authorization: Bearer {{token}}
+
+### Get Specific Post
+GET {{baseUrl}}/posts/{{postId}}
+Authorization: Bearer {{token}}
+
+### React to Post
+POST {{baseUrl}}/posts/{{postId}}/react
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "reactionType": 0
+}
+
+### Add Comment to Post
+POST {{baseUrl}}/posts/{{postId}}/comment
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "content": "This is a great milestone, congrats!"
+}
+
+### Get Comments for Post
+GET {{baseUrl}}/posts/{{postId}}/comments?page=1&pageSize=10
+Authorization: Bearer {{token}}
+
+### Delete Post
+DELETE {{baseUrl}}/posts/{{postId}}
+Authorization: Bearer {{token}}
