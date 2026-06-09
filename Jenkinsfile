@@ -1,62 +1,91 @@
 pipeline {
+ 
     agent any
-
+ 
     environment {
         IMAGE = "linkedin-api:${BUILD_NUMBER}"
-        API_CONT = "linkedin-api"
-
-        MYSQL_HOST = "linkedin-mysql"
-        MYSQL_DB = "linkedin"
-        MYSQL_USER = "root"
-        MYSQL_PWD = "Madrollsbyme10$"
-
         NETWORK = "linkedin-net"
+        MYSQL_CONT = "linkedin-mysql"
+        API_CONT = "linkedin-api"
+ 
+        MYSQL_PWD = "root"
+        MYSQL_DB = "linkedin_db"
     }
-
+ 
     stages {
-
+ 
         stage('Checkout') {
             steps {
                 checkout scm
             }
         }
-
+ 
         stage('Build Docker Image') {
             steps {
-                bat 'docker build -t %IMAGE% .'
+                bat "docker build -t %IMAGE% ."
             }
         }
-
-        stage('Stop Existing Container') {
+ 
+        stage('Create Network') {
             steps {
-                bat 'docker rm -f %API_CONT%'
+                bat "docker network create %NETWORK% 2>nul"
             }
         }
-
-        stage('Run API Container') {
+ 
+        stage('Start MySQL') {
             steps {
-                bat '''
-                docker run -d ^
-                  --name %API_CONT% ^
-                  --network %NETWORK% ^
-                  -p 5095:8080 ^
-                  -e ConnectionStrings__DefaultConnection="server=%MYSQL_HOST%;port=3306;database=%MYSQL_DB%;user=%MYSQL_USER%;password=%MYSQL_PWD%;AllowPublicKeyRetrieval=true;SSL Mode=None" ^
-                  -e Jwt__Secret="supersecretkey_mustbe32byteslong_pleasechangeinproduction!!" ^
-                  -e Jwt__Issuer="LinkedIn" ^
-                  -e Jwt__Audience="LinkedIn" ^
-                  -e Jwt__AccessTokenMinutes=60 ^
-                  -e Jwt__RefreshTokenDays=7 ^
-                  -e Storage__LocalPath="uploads" ^
-                  -e Storage__BaseUrl="/uploads" ^
-                  %IMAGE%
-                '''
+                bat """
+                docker rm -f %MYSQL_CONT% 2>nul
+ 
+                docker run -d --name %MYSQL_CONT% --network %NETWORK% ^
+                    -e MYSQL_ROOT_PASSWORD=%MYSQL_PWD% ^
+                    -e MYSQL_DATABASE=%MYSQL_DB% ^
+                    -p 3307:3306 ^
+                    -v mysql-data:/var/lib/mysql ^
+                    mysql:8.0
+                """
             }
         }
-
-        stage('Verify Container') {
+ 
+        stage('Wait for MySQL (HEALTHCHECK equivalent)') {
             steps {
-                bat 'docker ps'
+                bat """
+                echo Waiting for MySQL to be ready...
+ 
+                :loop
+                docker exec %MYSQL_CONT% mysqladmin ping -h localhost -uroot -p%MYSQL_PWD% >nul 2>&1
+ 
+                IF ERRORLEVEL 1 (
+                    timeout /t 5 >nul
+                    goto loop
+                )
+ 
+                echo MySQL is ready!
+                """
             }
         }
+ 
+        stage('Run API') {
+            steps {
+                bat """
+                docker rm -f %API_CONT% 2>nul
+ 
+                docker run -d --name %API_CONT% --network %NETWORK% ^
+                    -e ASPNETCORE_ENVIRONMENT=Development ^
+                    -e ASPNETCORE_URLS=http://+:8080 ^
+                    -e MYSQL_CONNECTION_STRING="Server=%MYSQL_CONT%;Port=3306;Database=%MYSQL_DB%;User=root;Password=%MYSQL_PWD%;" ^
+                    -e JWT_ISSUER=linkedin-api ^
+                    -e JWT_AUDIENCE=linkedin-clone ^
+                    -e JWT_SECRET=change-this-development-secret-at-least-32-characters ^
+                    -e JWT_ACCESS_TOKEN_MINUTES=60 ^
+                    -e JWT_REFRESH_TOKEN_DAYS=30 ^
+                    -e MEDIA_BASE_URL=/media ^
+                    -p 5095:8080 ^
+                    -v api-media:/app/SimpleStorage ^
+                    %IMAGE%
+                """
+            }
+        }
+ 
     }
 }
