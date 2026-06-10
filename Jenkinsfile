@@ -3,10 +3,10 @@ pipeline {
     agent any
  
     environment {
-        IMAGE = "linkedin-api:${BUILD_NUMBER}"
-        NETWORK = "linkedin-net"
-        MYSQL_CONT = "linkedin-mysql"
-        API_CONT = "linkedin-api"
+        IMAGE = "prolink-api:${BUILD_NUMBER}"
+        NETWORK = "prolink-net"
+        MYSQL_CONT = "prolink-mysql"
+        API_CONT = "prolink-api"
  
         MYSQL_PWD = "root"
         MYSQL_DB = "linkedin_db"
